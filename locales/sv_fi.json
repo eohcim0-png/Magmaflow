@@ -1,0 +1,846 @@
+{
+  "supported_languages": {
+    "sv": "Svenska",
+    "fi": "Suomi"
+  },
+  "extra_aliases": {
+    "swedish": "sv",
+    "zweeds": "sv",
+    "finnish": "fi",
+    "fins": "fi"
+  },
+    "entries": {
+        "app.title": {
+            "sv": "MagmaFlow - Lokal offline-flödesschemaredigerare",
+            "fi": "MagmaFlow - Paikallinen offline-vuokaavioeditori"
+        },
+        "app.name": {
+            "sv": "MagmaFlow",
+            "fi": "MagmaFlow"
+        },
+        "btn.show_code": {
+            "sv": "▶ Visa kod",
+            "fi": "▶ Näytä koodi"
+        },
+        "btn.hide_code": {
+            "sv": "◀ Dölj kod",
+            "fi": "◀ Piilota koodi"
+        },
+        "btn.save": {
+            "sv": "Spara",
+            "fi": "Tallenna"
+        },
+        "btn.layout_flowchart": {
+            "sv": "Flödesschema",
+            "fi": "Vuokaavio"
+        },
+        "btn.layout_network_graph": {
+            "sv": "Nätverksgraf",
+            "fi": "Verkkokaavio"
+        },
+        "btn.undo": {
+            "sv": "↶ Ångra",
+            "fi": "↶ Kumoa"
+        },
+        "btn.redo": {
+            "sv": "↷ Gör om",
+            "fi": "↷ Tee uudelleen"
+        },
+        "btn.clean_code": {
+            "sv": "✨ Rensa kod",
+            "fi": "✨ Siisti koodi"
+        },
+        "btn.export_mermaid": {
+            "sv": "📤 Mermaid-export",
+            "fi": "📤 Mermaid-vienti"
+        },
+        "editor.quick_guide": {
+            "sv": "Genvägar: Ctrl+S = Spara & Rendera | Ctrl+Z = Ångra | Ctrl+Y = Gör om",
+            "fi": "Pikanäppäimet: Ctrl+S = Tallenna & Piirrä | Ctrl+Z = Kumoa | Ctrl+Y = Tee uudelleen"
+        },
+        "preview.tip_pan_mode": {
+            "sv": "Panoreringsläge (Flytta arbetsyta)",
+            "fi": "Panorointitila (Siirrä piirtoalustaa)"
+        },
+        "preview.tip_select_mode": {
+            "sv": "Markeringsläge (Dra markeringsram)",
+            "fi": "Valintatila (Vedä valintakehys)"
+        },
+        "preview.btn_export": {
+            "sv": "Exportera",
+            "fi": "Vie"
+        },
+        "preview.tip_export": {
+            "sv": "Exportera flödesschema som bild eller PostScript",
+            "fi": "Vie vuokaavio kuvana tai PostScript-tiedostona"
+        },
+        "preview.tip_sim_mode": {
+            "sv": "Växla mellan flödesschema- och nätverksgrafvy",
+            "fi": "Vaihda vuokaavio- ja verkkokaavionäkymän välillä"
+        },
+        "preview.lbl_sim_node_size": {
+            "sv": "Blockstorlek:",
+            "fi": "Lohkon koko:"
+        },
+        "preview.lbl_language": {
+            "sv": "Språk",
+            "fi": "Kieli"
+        },
+        "ctx.add_node": {
+            "sv": "+ Lägg till nytt block",
+            "fi": "+ Lisää uusi lohko"
+        },
+        "ctx.add_note": {
+            "sv": "📝 Lägg till ny anteckning",
+            "fi": "📝 Lisää uusi muistiinpano"
+        },
+        "ctx.reset_zoom": {
+            "sv": "🔍 Återställ zoom (100%)",
+            "fi": "🔍 Palauta zoomaus (100%)"
+        },
+        "menu.selection.delete": {
+            "sv": "🗑 Ta bort markerade noder",
+            "fi": "🗑 Poista valitut solmut"
+        },
+        "menu.selection.create_subgraph": {
+            "sv": "📦 Skapa subgraf av markering",
+            "fi": "📦 Luo alikaavio valinnasta"
+        },
+        "sidebar.btn_new": {
+            "sv": "+ Nytt",
+            "fi": "+ Uusi"
+        },
+        "sidebar.tip_new": {
+            "sv": "Skapa nytt flödesschema",
+            "fi": "Luo uusi vuokaavio"
+        },
+        "sidebar.btn_vault": {
+            "sv": "📁 Valv",
+            "fi": "📁 Holvi"
+        },
+        "sidebar.tip_vault": {
+            "sv": "Öppna valvmappen i utforskaren",
+            "fi": "Avaa holvikansio resurssienhallinnassa"
+        },
+        "sidebar.btn_var": {
+            "sv": "⚙ Var",
+            "fi": "⚙ Muuttujat"
+        },
+        "sidebar.tip_var": {
+            "sv": "Redigera anteckningsvariabler",
+            "fi": "Muokkaa muistiinpanon muuttujia"
+        },
+        "sidebar.btn_change_vault": {
+            "sv": "📂 Välj annat valv",
+            "fi": "📂 Valitse toinen holvi"
+        },
+        "sidebar.tip_change_vault": {
+            "sv": "Välj en annan valvmapp",
+            "fi": "Valitse toinen holvikansio"
+        },
+        "sidebar.lbl_files": {
+            "sv": "FILER",
+            "fi": "TIEDOSTOT"
+        },
+        "sidebar.tip_refresh_files": {
+            "sv": "Uppdatera fillista",
+            "fi": "Päivitä tiedostoluettelo"
+        },
+        "sidebar.sec_settings": {
+            "sv": "INSTÄLLNINGAR",
+            "fi": "ASETUKSET"
+        },
+        "sidebar.sw_node_ids": {
+            "sv": "Visa block-ID:n",
+            "fi": "Näytä lohkojen tunnukset"
+        },
+        "sidebar.sw_node_vars": {
+            "sv": "Visa blockvariabler",
+            "fi": "Näytä lohkojen muuttujat"
+        },
+        "sidebar.sw_notes": {
+            "sv": "Visa anteckningar",
+            "fi": "Näytä muistiinpanot"
+        },
+        "sidebar.lbl_theme": {
+            "sv": "Färgtema för flödesschema:",
+            "fi": "Vuokaavion väriteema:"
+        },
+        "sidebar.lbl_direction": {
+            "sv": "Flödesriktning:",
+            "fi": "Virtaussuunta:"
+        },
+        "sidebar.sw_center_parents": {
+            "sv": "Centrera överordnade block",
+            "fi": "Keskitä ylälohkot"
+        },
+        "sidebar.sw_sort_whish": {
+            "sv": "Smart grensortering",
+            "fi": "Älykäs haarojen lajittelu"
+        },
+        "sidebar.sec_free_lines": {
+            "sv": "FRIA LINJER & DRAGNING",
+            "fi": "VAPAAT VIIVAT & REITITYS"
+        },
+        "sidebar.sw_ortho_lines": {
+            "sv": "Ortogonala linjer",
+            "fi": "Suorakulmaiset viivat"
+        },
+        "sidebar.lbl_free_style": {
+            "sv": "Stil för fria linjer:",
+            "fi": "Vapaiden viivojen tyyli:"
+        },
+        "sidebar.lbl_free_color": {
+            "sv": "Färg på fria linjer:",
+            "fi": "Vapaiden viivojen väri:"
+        },
+        "status.ready": {
+            "sv": "Redo",
+            "fi": "Valmis"
+        },
+        "status.mode_pan": {
+            "sv": "Läge: Panoreringsläge (Flytta vy)",
+            "fi": "Tila: Panorointitila (Siirrä näkymää)"
+        },
+        "status.mode_select": {
+            "sv": "Läge: Markeringsläge (Dra ram)",
+            "fi": "Tila: Valintatila (Vedä kehys)"
+        },
+        "status.select_or_create_flowchart": {
+            "sv": "Välj först ett flödesschema eller skapa ett nytt",
+            "fi": "Valitse ensin vuokaavio tai luo uusi"
+        },
+        "status.select_in_list_or_create": {
+            "sv": "Välj först ett flödesschema i listan eller skapa ett nytt",
+            "fi": "Valitse ensin vuokaavio luettelosta tai luo uusi"
+        },
+        "status.zoom_coords": {
+            "sv": "Zoom: {zoom}% | X: {x} | Y: {y}",
+            "fi": "Zoomaus: {zoom}% | X: {x} | Y: {y}"
+        },
+        "status.zoom_only": {
+            "sv": "Zoom: {zoom}%",
+            "fi": "Zoomaus: {zoom}%"
+        },
+        "status.code_cleaned": {
+            "sv": "Koden har rensats i prydliga sektioner inklusive subgrafer!",
+            "fi": "Koodi siistitty selkeisiin osioihin alikaaviot mukaan lukien!"
+        },
+        "status.undo_done": {
+            "sv": "Ångra utfört",
+            "fi": "Kumoaminen suoritettu"
+        },
+        "status.redo_done": {
+            "sv": "Gör om utfört",
+            "fi": "Uudelleenteko suoritettu"
+        },
+        "status.selected_nodes": {
+            "sv": "Markerade noder ({count}): {nodes}",
+            "fi": "Valitut solmut ({count}): {nodes}"
+        },
+        "status.no_nodes_in_selection": {
+            "sv": "Inga noder hittades inom markeringsramen.",
+            "fi": "Valintakehyksen sisältä ei löytynyt solmuja."
+        },
+        "label.curve_value": {
+            "sv": "Kurva: {value}",
+            "fi": "Kaarevuus: {value}"
+        },
+        "label.corner_radius_value": {
+            "sv": "Hörnradie: {value}px",
+            "fi": "Kulmasäde: {value}px"
+        },
+        "label.block_width_value": {
+            "sv": "Blockbredd: {value}px",
+            "fi": "Lohkon leveys: {value}px"
+        },
+        "direction.td": {
+            "sv": "TD / TB (Uppifrån -> Nedåt)",
+            "fi": "TD / TB (Ylhäältä -> Alas)"
+        },
+        "direction.lr": {
+            "sv": "LR (Vänster -> Höger)",
+            "fi": "LR (Vasemmalta -> Oikealle)"
+        },
+        "direction.bt": {
+            "sv": "BT (Nedifrån -> Uppåt)",
+            "fi": "BT (Alhaalta -> Ylös)"
+        },
+        "direction.rl": {
+            "sv": "RL (Höger -> Vänster)",
+            "fi": "RL (Oikealta -> Vasemmalle)"
+        },
+        "shape.rect": {
+            "sv": "Rektangel (Standard)",
+            "fi": "Suorakulmio (Oletus)"
+        },
+        "shape.rhombus": {
+            "sv": "Romb (Beslut / Fråga)",
+            "fi": "Neljäkäs (Päätös / Kysymys)"
+        },
+        "shape.round": {
+            "sv": "Rundad rektangel",
+            "fi": "Pyöristetty suorakulmio"
+        },
+        "shape.stadium": {
+            "sv": "Stadion (Pillerform)",
+            "fi": "Stadion (Kapseli)"
+        },
+        "shape.subroutine": {
+            "sv": "Subrutin (Dubbel ram)",
+            "fi": "Aliohjelma (Kaksoisreuna)"
+        },
+        "shape.database": {
+            "sv": "Databas (Cylinder)",
+            "fi": "Tietokanta (Sylinteri)"
+        },
+        "shape.hexagon": {
+            "sv": "Sexhörning (Hexagon)",
+            "fi": "Kuusikulmio (Heksagoni)"
+        },
+        "shape.parallelogram": {
+            "sv": "Parallellogram (In-/Utdata)",
+            "fi": "Suunnikas (Syöte/Tuloste)"
+        },
+        "shape.trapezoid": {
+            "sv": "Trapets",
+            "fi": "Puolisuunnikas"
+        },
+        "shape.circle": {
+            "sv": "Cirkel",
+            "fi": "Ympyrä"
+        },
+        "shape.flag": {
+            "sv": "Flagga (Asymmetrisk)",
+            "fi": "Lippu (Epäsymmetrinen)"
+        },
+        "shape.image": {
+            "sv": "Bild",
+            "fi": "Kuva"
+        },
+        "free_style.dashed": {
+            "sv": "Streckad",
+            "fi": "Katkoviiva"
+        },
+        "free_style.solid": {
+            "sv": "Heldragen",
+            "fi": "Yhtenäinen"
+        },
+        "free_style.dotted": {
+            "sv": "Prickad",
+            "fi": "Pisteviiva"
+        },
+        "color.default": {
+            "sv": "Standard",
+            "fi": "Oletus"
+        },
+        "color.gray": {
+            "sv": "Grå",
+            "fi": "Harmaa"
+        },
+        "color.blue": {
+            "sv": "Blå",
+            "fi": "Sininen"
+        },
+        "color.green": {
+            "sv": "Grön",
+            "fi": "Vihreä"
+        },
+        "color.orange": {
+            "sv": "Orange",
+            "fi": "Oranssi"
+        },
+        "color.red": {
+            "sv": "Röd",
+            "fi": "Punainen"
+        },
+        "dialog.warning": {
+            "sv": "Varning",
+            "fi": "Varoitus"
+        },
+        "dialog.error": {
+            "sv": "Fel",
+            "fi": "Virhe"
+        },
+        "dialog.success": {
+            "sv": "Klart",
+            "fi": "Onnistui"
+        },
+        "dialog.cancel": {
+            "sv": "Avbryt",
+            "fi": "Peruuta"
+        },
+        "dialog.add": {
+            "sv": "Lägg till",
+            "fi": "Lisää"
+        },
+        "dialog.delete": {
+            "sv": "Ta bort",
+            "fi": "Poista"
+        },
+        "dialog.save_all": {
+            "sv": "Spara alla",
+            "fi": "Tallenna kaikki"
+        },
+        "dialog.no_flowchart.title": {
+            "sv": "Inget flödesschema valt",
+            "fi": "Vuokaaviota ei ole valittu"
+        },
+        "dialog.no_flowchart.message": {
+            "sv": "Välj först ett befintligt flödesschema i listan eller skapa ett nytt.",
+            "fi": "Valitse ensin olemassa oleva vuokaavio luettelosta tai luo uusi."
+        },
+        "dialog.empty_flowchart.title": {
+            "sv": "Tomt flödesschema",
+            "fi": "Tyhjä vuokaavio"
+        },
+        "dialog.empty_flowchart.message": {
+            "sv": "Det aktiva flödesschemat är tomt. Välj ett annat flödesschema eller lägg till innehåll.",
+            "fi": "Aktiivinen vuokaavio on tyhjä. Valitse toinen vuokaavio tai lisää sisältöä."
+        },
+        "dialog.open_note_first": {
+            "sv": "Öppna eller välj en anteckning först.",
+            "fi": "Avaa tai valitse ensin muistiinpano."
+        },
+        "dialog.open_file_to_export": {
+            "sv": "Öppna en fil först för att kunna exportera.",
+            "fi": "Avaa ensin tiedosto vientiä varten."
+        },
+        "dialog.file_read_error": {
+            "sv": "Kunde inte läsa filen: {error}",
+            "fi": "Tiedostoa ei voitu lukea: {error}"
+        },
+        "dialog.file_save_error": {
+            "sv": "Kunde inte spara filen: {error}",
+            "fi": "Tiedostoa ei voitu tallentaa: {error}"
+        },
+        "dialog.select_vault_folder": {
+            "sv": "Välj valvmapp",
+            "fi": "Valitse holvikansio"
+        },
+        "dialog.note_vars.title": {
+            "sv": "Anteckningsvariabler - {filename}",
+            "fi": "Muistiinpanon muuttujat - {filename}"
+        },
+        "dialog.note_vars.info": {
+            "sv": "Ange variabler för detta delflöde (YAML Frontmatter):",
+            "fi": "Määritä muuttujat tälle alityönkululle (YAML Frontmatter):"
+        },
+        "dialog.note_vars.key_placeholder": {
+            "sv": "MV_namn",
+            "fi": "MV_nimi"
+        },
+        "dialog.note_vars.val_placeholder": {
+            "sv": "Värde (t.ex. T-01 / Mamma)",
+            "fi": "Arvo (esim. T-01 / Äiti)"
+        },
+        "dialog.note_vars.default_key_1": {
+            "sv": "tidsstämpel",
+            "fi": "aikaleima"
+        },
+        "dialog.note_vars.default_key_2": {
+            "sv": "karaktär",
+            "fi": "hahmo"
+        },
+        "dialog.note_vars.default_val_2": {
+            "sv": "Mamma",
+            "fi": "Äiti"
+        },
+        "dialog.note_vars.default_key_3": {
+            "sv": "fas",
+            "fi": "vaihe"
+        },
+        "dialog.note_vars.default_val_3": {
+            "sv": "Kausalitetsloop A",
+            "fi": "Kausaalisilmukka A"
+        },
+        "dialog.note_vars.add_btn": {
+            "sv": "+ Lägg till variabel",
+            "fi": "+ Lisää muuttuja"
+        },
+        "dialog.note_vars.saved": {
+            "sv": "Anteckningsvariabler sparades!",
+            "fi": "Muistiinpanon muuttujat tallennettiin!"
+        },
+        "dialog.new_note.title": {
+            "sv": "Ny anteckning",
+            "fi": "Uusi muistiinpano"
+        },
+        "dialog.new_note.prompt": {
+            "sv": "Ange anteckningstext:",
+            "fi": "Syötä muistiinpanon teksti:"
+        },
+        "dialog.edit_note.title": {
+            "sv": "Redigera anteckning",
+            "fi": "Muokkaa muistiinpanoa"
+        },
+        "dialog.edit_note.prompt": {
+            "sv": "Redigera anteckning (eller lämna tomt för att ta bort):",
+            "fi": "Muokkaa muistiinpanoa (tai jätä tyhjäksi poistaaksesi):"
+        },
+        "dialog.new_flowchart.title": {
+            "sv": "Nytt flödesschema",
+            "fi": "Uusi vuokaavio"
+        },
+        "dialog.new_flowchart.prompt": {
+            "sv": "Ange namn på det nya flödesschemat:",
+            "fi": "Anna uuden vuokaavion nimi:"
+        },
+        "dialog.new_flowchart.exists": {
+            "sv": "Den här filen finns redan.",
+            "fi": "Tämä tiedosto on jo olemassa."
+        },
+        "dialog.edit_node.title": {
+            "sv": "Redigera block [{node_id}]",
+            "fi": "Muokkaa lohkoa [{node_id}]"
+        },
+        "dialog.edit_node.prompt": {
+            "sv": "Text för block [{node_id}]:",
+            "fi": "Lohkon [{node_id}] teksti:"
+        },
+        "dialog.edit_node.delete": {
+            "sv": "🗑 Ta bort block",
+            "fi": "🗑 Poista lohko"
+        },
+        "dialog.edit_node.shape": {
+            "sv": "Blockform:",
+            "fi": "Lohkon muoto:"
+        },
+        "dialog.edit_node.text": {
+            "sv": "Text i block:",
+            "fi": "Teksti lohkossa:"
+        },
+        "dialog.edit_node.vars": {
+            "sv": "Blockvariabler:",
+            "fi": "Lohkon muuttujat:"
+        },
+        "dialog.edit_node.add_var": {
+            "sv": "+ Variabel",
+            "fi": "+ Muuttuja"
+        },
+        "dialog.edit_node.no_vars": {
+            "sv": "Inga anteckningsvariabler",
+            "fi": "Ei muistiinpanon muuttujia"
+        },
+        "dialog.edit_node.edges": {
+            "sv": "Kopplingar:",
+            "fi": "Yhteydet:"
+        },
+        "dialog.edit_node.add_edge": {
+            "sv": "+ Koppling",
+            "fi": "+ Yhteys"
+        },
+        "dialog.edit_node.no_edges": {
+            "sv": "Inga kopplingar länkade till detta block.",
+            "fi": "Tähän lohkoon ei ole linkitetty yhteyksiä."
+        },
+        "dialog.edit_edge.visible": {
+            "sv": "Synlig",
+            "fi": "Näkyvä"
+        },
+        "dialog.edit_edge.invisible": {
+            "sv": "Osynlig",
+            "fi": "Näkymätön"
+        },
+        "dialog.edit_edge.loop": {
+            "sv": "Loop / Återkoppling",
+            "fi": "Silmukka / Takaisinkytkentä"
+        },
+        "dialog.edit_edge.badge_free": {
+            "sv": "[FRI]",
+            "fi": "[VAPAA]"
+        },
+        "dialog.edit_edge.lbl": {
+            "sv": "Etikett:",
+            "fi": "Tunniste:"
+        },
+        "dialog.edit_edge.lbl_ph": {
+            "sv": "Text...",
+            "fi": "Teksti..."
+        },
+        "dialog.add_edge.title": {
+            "sv": "Lägg till koppling från [{node_id}]",
+            "fi": "Lisää yhteys lohkosta [{node_id}]"
+        },
+        "dialog.add_edge.target": {
+            "sv": "Målblock",
+            "fi": "Kohdelohko"
+        },
+        "dialog.add_edge.no_targets": {
+            "sv": "Inga andra block tillgängliga",
+            "fi": "Ei muita lohkoja saatavilla"
+        },
+        "dialog.add_edge.type": {
+            "sv": "Typ av koppling:",
+            "fi": "Yhteystyyppi:"
+        },
+        "dialog.add_edge.opt_std_arrow": {
+            "sv": "Standardpil (-->)",
+            "fi": "Vakionuoli (-->)"
+        },
+        "dialog.add_edge.opt_invis_line": {
+            "sv": "Osynlig linje (~~~)",
+            "fi": "Näkymätön viiva (~~~)"
+        },
+        "dialog.add_edge.opt_dash_arrow": {
+            "sv": "Fri streckad pil (-.-> %%*)",
+            "fi": "Vapaa katkoviivanuoli (-.-> %%*)"
+        },
+        "dialog.add_edge.opt_std_line": {
+            "sv": "Standardlinje (---)",
+            "fi": "Vakioviiva (---)"
+        },
+        "dialog.add_edge.opt_free_arrow": {
+            "sv": "Fri pil (--> %%*)",
+            "fi": "Vapaa nuoli (--> %%*)"
+        },
+        "dialog.add_edge.opt_free_line": {
+            "sv": "Fri linje (--- %%*)",
+            "fi": "Vapaa viiva (--- %%*)"
+        },
+        "dialog.add_edge.label": {
+            "sv": "Etikett på linje (valfritt):",
+            "fi": "Viivan teksti (valinnainen):"
+        },
+        "dialog.add_edge.label_ph": {
+            "sv": "T.ex. JA, NEJ eller text...",
+            "fi": "Esim. KYLLÄ, EI tai teksti..."
+        },
+        "dialog.add_edge.invalid_target": {
+            "sv": "Välj först ett giltigt målblock.",
+            "fi": "Valitse ensin kelvollinen kohdelohko."
+        },
+        "dialog.add_node.title": {
+            "sv": "Lägg till nytt block",
+            "fi": "Lisää uusi lohko"
+        },
+        "dialog.add_node.text": {
+            "sv": "Text i block:",
+            "fi": "Teksti lohkossa:"
+        },
+        "dialog.add_node.text_ph": {
+            "sv": "Ange text för blocket...",
+            "fi": "Syötä lohkon teksti..."
+        },
+        "dialog.add_node.browse": {
+            "sv": "Bläddra...",
+            "fi": "Selaa..."
+        },
+        "dialog.add_node.caption": {
+            "sv": "Valfri bildtext under bild...",
+            "fi": "Valinnainen kuvateksti kuvan alla..."
+        },
+        "dialog.add_node.shape": {
+            "sv": "Blockform:",
+            "fi": "Lohkon muoto:"
+        },
+        "dialog.add_node.parent": {
+            "sv": "Koppla från befintligt block:",
+            "fi": "Yhdistä olemassa olevasta lohkosta:"
+        },
+        "dialog.add_node.no_parent": {
+            "sv": "(Ingen - fristående block)",
+            "fi": "(Ei mitään - erillinen lohko)"
+        },
+        "dialog.add_node.split": {
+            "sv": "Dela / ny förgrening",
+            "fi": "Jaa / uusi haara"
+        },
+        "dialog.add_node.arrow": {
+            "sv": "Piltyp:",
+            "fi": "Nuolityyppi:"
+        },
+        "dialog.add_node.label": {
+            "sv": "Text på pil (valfritt):",
+            "fi": "Nuolen teksti (valinnainen):"
+        },
+        "dialog.add_node.label_ph": {
+            "sv": "T.ex. JA, NEJ...",
+            "fi": "Esim. KYLLÄ, EI..."
+        },
+        "dialog.add_node.btn": {
+            "sv": "+ Lägg till block",
+            "fi": "+ Lisää lohko"
+        },
+        "dialog.add_node.img": {
+            "sv": "Välj bild",
+            "fi": "Valitse kuva"
+        },
+        "dialog.add_node.img_filter": {
+            "sv": "Bilder",
+            "fi": "Kuvat"
+        },
+        "dialog.add_node.empty_text": {
+            "sv": "Ange först en text eller välj en bild för blocket.",
+            "fi": "Syötä ensin teksti tai valitse kuva lohkolle."
+        },
+        "dialog.new_subgraph.title": {
+            "sv": "Skapa subgraf",
+            "fi": "Luo alikaavio"
+        },
+        "dialog.new_subgraph.prompt": {
+            "sv": "Ange titel för den nya subgrafen:",
+            "fi": "Anna uuden alikaavion otsikko:"
+        },
+        "dialog.new_subgraph.default_title": {
+            "sv": "Ny subgraf",
+            "fi": "Uusi alikaavio"
+        },
+        "dialog.subgraph_edit.title": {
+            "sv": "Redigera subgraf [{sg_id}]",
+            "fi": "Muokkaa alikaaviota [{sg_id}]"
+        },
+        "dialog.subgraph_edit.label": {
+            "sv": "Titel för subgraf [{sg_id}]:",
+            "fi": "Alikaavion [{sg_id}] otsikko:"
+        },
+        "dialog.subgraph_edit.delete_chk": {
+            "sv": "Ta bort subgraf (blocken behålls)",
+            "fi": "Poista alikaavio (lohkot säilytetään)"
+        },
+        "start.subtitle": {
+            "sv": "Välj ett befintligt flödesschema från ditt valv eller skapa ett nytt.",
+            "fi": "Valitse olemassa oleva vuokaavio holvistasi tai luo uusi."
+        },
+        "start.existing_files": {
+            "sv": "Befintliga flödesscheman:",
+            "fi": "Olemassa olevat vuokaaviot:"
+        },
+        "start.btn_new": {
+            "sv": "+ Nytt flödesschema",
+            "fi": "+ Uusi vuokaavio"
+        },
+        "start.no_files": {
+            "sv": "Inga .md-filer hittades i detta valv.",
+            "fi": "Tästä holvista ei löytynyt .md-tiedostoja."
+        },
+        "dialog.export_ps.title": {
+            "sv": "Exportera flödesschema som PostScript",
+            "fi": "Vie vuokaavio PostScript-muodossa"
+        },
+        "dialog.export_ps.filetype": {
+            "sv": "PostScript-fil (*.ps)",
+            "fi": "PostScript-tiedosto (*.ps)"
+        },
+        "dialog.export_ps.saved": {
+            "sv": "PostScript-fil sparad:\n{path}",
+            "fi": "PostScript-tiedosto tallennettu:\n{path}"
+        },
+        "dialog.export_ps.empty": {
+            "sv": "Filen förblev tom efter skrivning.",
+            "fi": "Tiedosto jäi tyhjäksi kirjoittamisen jälkeen."
+        },
+        "dialog.export_failed": {
+            "sv": "Export misslyckades: {error}",
+            "fi": "Vienti epäonnistui: {error}"
+        },
+        "dialog.image.title": {
+            "sv": "Fullstor bild",
+            "fi": "Täysikokoinen kuva"
+        },
+        "dialog.image.not_found": {
+            "sv": "Bildfilen hittades inte eller ogiltig sökväg:\n{path}",
+            "fi": "Kuvatiedostoa ei löytynyt tai polku on virheellinen:\n{path}"
+        },
+        "dialog.image.load_failed": {
+            "sv": "Kunde inte läsa in bild: {error}",
+            "fi": "Kuvaa ei voitu ladata: {error}"
+        },
+        "node.default.yes_action": {
+            "sv": "Ja-åtgärd",
+            "fi": "Kyllä-toiminto"
+        },
+        "node.default.no_action": {
+            "sv": "Nej-åtgärd",
+            "fi": "Ei-toiminto"
+        },
+        "edge.default.yes": {
+            "sv": "JA",
+            "fi": "KYLLÄ"
+        },
+        "edge.default.no": {
+            "sv": "NEJ",
+            "fi": "EI"
+        },
+        "template.frontmatter_timestamp_key": {
+            "sv": "tidsstämpel",
+            "fi": "aikaleima"
+        },
+        "template.node.start": {
+            "sv": "Start",
+            "fi": "Alku"
+        },
+        "template.node.situation": {
+            "sv": "Situation",
+            "fi": "Tilanne"
+        },
+        "template.node.question": {
+            "sv": "Fråga?",
+            "fi": "Kysymys?"
+        },
+        "template.node.action_yes": {
+            "sv": "Åtgärd JA",
+            "fi": "Toiminto KYLLÄ"
+        },
+        "template.node.action_no": {
+            "sv": "Åtgärd NEJ",
+            "fi": "Toiminto EI"
+        },
+        "mermaid.section.styles": {
+            "sv": "1. STILAR & CLASSDEFS",
+            "fi": "1. TYYLIT JA CLASSDEFS"
+        },
+        "mermaid.section.subgraphs": {
+            "sv": "SUBGRAFER",
+            "fi": "ALIKAAVIOT"
+        },
+        "mermaid.section.notes": {
+            "sv": "ANTECKNINGAR",
+            "fi": "MUISTIINPANOT"
+        },
+        "mermaid.section.nodes": {
+            "sv": "2. NODDEFINITIONER",
+            "fi": "2. SOLMUMÄÄRITYKSET"
+        },
+        "mermaid.section.node_vars": {
+            "sv": "NODVARIABLER",
+            "fi": "SOLMUMUUTTUJAT"
+        },
+        "mermaid.section.edges": {
+            "sv": "3. KOPPLINGAR",
+            "fi": "3. YHTEYDET"
+        },
+        "log.icon_load_failed": {
+            "sv": "Kunde inte läsa in ikon: {error}",
+            "fi": "Kuvaketta ei voitu ladata: {error}"
+        },
+        "log.save_settings_failed": {
+            "sv": "Kunde inte spara inställningar: {error}",
+            "fi": "Asetuksia ei voitu tallentaa: {error}"
+        },
+        "log.open_folder_failed": {
+            "sv": "Kunde inte öppna mapp: {error}",
+            "fi": "Kansiota ei voitu avata: {error}"
+        },
+        "log.bak_create_failed": {
+            "sv": "Kunde inte skapa .bak-fil: {error}",
+            "fi": ".bak-tiedostoa ei voitu luoda: {error}"
+        },
+        "log.image_copy_failed": {
+            "sv": "Kunde inte kopiera bild: {error}",
+            "fi": "Kuvaa ei voitu kopioida: {error}"
+        },
+        "stats.summary": {
+            "sv": "Noder: {nodes} | Kopplingar: {edges}",
+            "fi": "Solmut: {nodes} | Yhteydet: {edges}"
+        },
+        "status.render_ok": {
+            "sv": "Zoom: {zoom}% | Renderad via cachad router!",
+            "fi": "Zoomaus: {zoom}% | Piirretty välimuistitetun reitittimen kautta!"
+        },
+        "status.render_warning": {
+            "sv": "Zoom: {zoom}% | {count} rad(er) kändes inte igen, t.ex. rad {line}: {snippet}",
+            "fi": "Zoomaus: {zoom}% | {count} riviä ei tunnistettu, esim. rivi {line}: {snippet}"
+        }
+    }
+}

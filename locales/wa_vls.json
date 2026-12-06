@@ -1,0 +1,848 @@
+{
+    "supported_languages": {
+        "wa": "Walon",
+        "vls": "Vlams"
+    },
+    "extra_aliases": {
+        "walloon": "wa",
+        "waals": "wa",
+        "flemish": "vls",
+        "vlaams": "vls",
+        "belgian-dutch": "vls",
+        "nl-be": "vls"
+    },
+    "entries": {
+        "app.title": {
+            "wa": "MagmaFlow - Aspougneu di djivêyes locå foû-roeye",
+            "vls": "MagmaFlow - Lokale offline-stroomdiagram-bewerker"
+        },
+        "app.name": {
+            "wa": "MagmaFlow",
+            "vls": "MagmaFlow"
+        },
+        "btn.show_code": {
+            "wa": "▶ Mostrer l' côde",
+            "vls": "▶ Code tonen"
+        },
+        "btn.hide_code": {
+            "wa": "◀ Catchî l' côde",
+            "vls": "◀ Code verbergen"
+        },
+        "btn.save": {
+            "wa": "Schaper",
+            "vls": "Opslaan"
+        },
+        "btn.layout_flowchart": {
+            "wa": "Djivêye di flux",
+            "vls": "Stroomdiagram"
+        },
+        "btn.layout_network_graph": {
+            "wa": "Grafike di rantoeles",
+            "vls": "Netwerkgraaf"
+        },
+        "btn.undo": {
+            "wa": "↶ Disfé",
+            "vls": "↶ Ongedaan maken"
+        },
+        "btn.redo": {
+            "wa": "↷ Rifé",
+            "vls": "↷ Opnieuw"
+        },
+        "btn.clean_code": {
+            "wa": "✨ Rinetî l' côde",
+            "vls": "✨ Code opkuisen"
+        },
+        "btn.export_mermaid": {
+            "wa": "📤 Eporter Mermaid",
+            "vls": "📤 Mermaid-export"
+        },
+        "editor.quick_guide": {
+            "wa": "Rascourtis: Ctrl+S = Schaper & Håyner | Ctrl+Z = Disfé | Ctrl+Y = Rifé",
+            "vls": "Sneltoetsen: Ctrl+S = Opslaan & Renderen | Ctrl+Z = Ongedaan maken | Ctrl+Y = Opnieuw"
+        },
+        "preview.tip_pan_mode": {
+            "wa": "Môde bodjî (Bodjî l' toele)",
+            "vls": "Verschuifmodus (Canvas verplaatsen)"
+        },
+        "preview.tip_select_mode": {
+            "wa": "Môde tchoezi (Saetchî on cåde)",
+            "vls": "Selectiemodus (Kader trekken)"
+        },
+        "preview.btn_export": {
+            "wa": "Eporter",
+            "vls": "Exporteren"
+        },
+        "preview.tip_export": {
+            "wa": "Eporter l' djivêye di flux come imådje ou PostScript",
+            "vls": "Stroomdiagram exporteren als afbeelding of PostScript"
+        },
+        "preview.tip_sim_mode": {
+            "wa": "Candjî etur vuwe Djivêye di flux eyet Grafike di rantoeles",
+            "vls": "Wisselen tussen Stroomdiagram- en Netwerkgraaf-weergave"
+        },
+        "preview.lbl_sim_node_size": {
+            "wa": "Grandeu des bloks:",
+            "vls": "Blokgrootte:"
+        },
+        "preview.lbl_language": {
+            "wa": "Lingaedje",
+            "vls": "Taal"
+        },
+        "ctx.add_node": {
+            "wa": "+ Radjouter on novea blok",
+            "vls": "+ Nieuw blok toevoegen"
+        },
+        "ctx.add_note": {
+            "wa": "📝 Radjouter ene novele note",
+            "vls": "📝 Nieuwe notitie toevoegen"
+        },
+        "ctx.reset_zoom": {
+            "wa": "🔍 Rimete li zoum (100%)",
+            "vls": "🔍 Zoom herstellen (100%)"
+        },
+        "menu.selection.delete": {
+            "wa": "🗑 Disfacer les nuks tchoezis",
+            "vls": "🗑 Geselecteerde knooppunten verwijderen"
+        },
+        "menu.selection.create_subgraph": {
+            "wa": "📦 Fé on dzo-grafike avou l' tchoes",
+            "vls": "📦 Subgraaf maken van selectie"
+        },
+        "sidebar.btn_new": {
+            "wa": "+ Novea",
+            "vls": "+ Nieuw"
+        },
+        "sidebar.tip_new": {
+            "wa": "Fé ene novele djivêye di flux",
+            "vls": "Nieuw stroomdiagram maken"
+        },
+        "sidebar.btn_vault": {
+            "wa": "📁 Cofre",
+            "vls": "📁 Kluis"
+        },
+        "sidebar.tip_vault": {
+            "wa": "Drovi l' ridant do cofre dins l' esploreu",
+            "vls": "Kluismap openen in verkenner"
+        },
+        "sidebar.btn_var": {
+            "wa": "⚙ Var",
+            "vls": "⚙ Var"
+        },
+        "sidebar.tip_var": {
+            "wa": "Candjî les variåves del note",
+            "vls": "Notitie-variabelen bewerken"
+        },
+        "sidebar.btn_change_vault": {
+            "wa": "📂 Tchoezi èn ôte Cofre",
+            "vls": "📂 Andere Kluis kiezen"
+        },
+        "sidebar.tip_change_vault": {
+            "wa": "Tchoezixhoz èn ôte ridant di cofre",
+            "vls": "Kies een andere kluismap"
+        },
+        "sidebar.lbl_files": {
+            "wa": "FITCHÎS",
+            "vls": "BESTANDEN"
+        },
+        "sidebar.tip_refresh_files": {
+            "wa": "Rafrister l' djivêye des fitchîs",
+            "vls": "Bestandenlijst vernieuwen"
+        },
+        "sidebar.sec_settings": {
+            "wa": "APONTIAEDJES",
+            "vls": "INSTELLINGEN"
+        },
+        "sidebar.sw_node_ids": {
+            "wa": "Mostrer les ID des bloks",
+            "vls": "Blok-ID's tonen"
+        },
+        "sidebar.sw_node_vars": {
+            "wa": "Mostrer les variåves des bloks",
+            "vls": "Blok-variabelen tonen"
+        },
+        "sidebar.sw_notes": {
+            "wa": "Mostrer les notes",
+            "vls": "Notities tonen"
+        },
+        "sidebar.lbl_theme": {
+            "wa": "Tinme di coleur del djivêye:",
+            "vls": "Stroomdiagram Kleurthema:"
+        },
+        "sidebar.lbl_direction": {
+            "wa": "Sinse do flux:",
+            "vls": "Stroomrichting:"
+        },
+        "sidebar.sw_center_parents": {
+            "wa": "Mintner les bloks parints",
+            "vls": "Ouderblokken centreren"
+        },
+        "sidebar.sw_sort_whish": {
+            "wa": "Rindjî les coxhes malénmint",
+            "vls": "Takken slim sorteren"
+        },
+        "sidebar.sec_free_lines": {
+            "wa": "LIBES ROYES & ROUTAEDJE",
+            "vls": "VRIJE LIJNEN & ROUTING"
+        },
+        "sidebar.sw_ortho_lines": {
+            "wa": "Royes ortogonåles",
+            "vls": "Orthogonale lijnen"
+        },
+        "sidebar.lbl_free_style": {
+            "wa": "Stîle des libes royes:",
+            "vls": "Stijl vrije lijnen:"
+        },
+        "sidebar.lbl_free_color": {
+            "wa": "Coleur des libes royes:",
+            "vls": "Kleur vrije lijnen:"
+        },
+        "status.ready": {
+            "wa": "Presse",
+            "vls": "Klaar"
+        },
+        "status.mode_pan": {
+            "wa": "Môde: Môde bodjî (Bodjî l' vuwe)",
+            "vls": "Modus: Verschuifmodus (Scherm verplaatsen)"
+        },
+        "status.mode_select": {
+            "wa": "Môde: Môde tchoezi (Saetchî on cåde)",
+            "vls": "Modus: Selectiemodus (Kader trekken)"
+        },
+        "status.select_or_create_flowchart": {
+            "wa": "Tchoezixhoz d' abôrd ene djivêye di flux ou fijhoz nd ene novele",
+            "vls": "Kies eerst een stroomdiagram of maak een nieuw aan"
+        },
+        "status.select_in_list_or_create": {
+            "wa": "Tchoezixhoz d' abôrd ene djivêye di flux el djivêye ou fijhoz nd ene novele",
+            "vls": "Kies eerst een stroomdiagram in de lijst of maak een nieuw aan"
+        },
+        "status.zoom_coords": {
+            "wa": "Zoum: {zoom}% | X: {x} | Y: {y}",
+            "vls": "Zoom: {zoom}% | X: {x} | Y: {y}"
+        },
+        "status.zoom_only": {
+            "wa": "Zoum: {zoom}%",
+            "vls": "Zoom: {zoom}%"
+        },
+        "status.code_cleaned": {
+            "wa": "Côde rinetî e belès seccions avou les dzo-grafikes !",
+            "vls": "Code opgekuist in propere secties inclusief subgrafen!"
+        },
+        "status.undo_done": {
+            "wa": "Disfwait",
+            "vls": "Ongedaan gemaakt"
+        },
+        "status.redo_done": {
+            "wa": "Rifwait",
+            "vls": "Opnieuw uitgevoerd"
+        },
+        "status.selected_nodes": {
+            "wa": "Nuks tchoezis ({count}): {nodes}",
+            "vls": "Geselecteerde knooppunten ({count}): {nodes}"
+        },
+        "status.no_nodes_in_selection": {
+            "wa": "Nol nuk di trové ådvins do cåde di tchoes.",
+            "vls": "Geen knooppunten binnen het selectiekader gevonden."
+        },
+        "label.curve_value": {
+            "wa": "Coube: {value}",
+            "vls": "Bocht: {value}"
+        },
+        "label.corner_radius_value": {
+            "wa": "Rayon des coines: {value}px",
+            "vls": "Hoekafronding: {value}px"
+        },
+        "label.block_width_value": {
+            "wa": "Lårdjeu do blok: {value}px",
+            "vls": "Blokbreedte: {value}px"
+        },
+        "direction.td": {
+            "wa": "TD / TB (Dizeu -> Dizo)",
+            "vls": "TD / TB (Boven -> Onder)"
+        },
+        "direction.lr": {
+            "wa": "LR (Hintche -> Droete)",
+            "vls": "LR (Links -> Rechts)"
+        },
+        "direction.bt": {
+            "wa": "BT (Dizo -> Dizeu)",
+            "vls": "BT (Onder -> Boven)"
+        },
+        "direction.rl": {
+            "wa": "RL (Droete -> Hintche)",
+            "vls": "RL (Rechts -> Links)"
+        },
+        "shape.rect": {
+            "wa": "Rectangue (Prémetou)",
+            "vls": "Rechthoek (Standaard)"
+        },
+        "shape.rhombus": {
+            "wa": "Lozindje (Decizion / Kesse)",
+            "vls": "Ruit (Beslissing / Vraag)"
+        },
+        "shape.round": {
+            "wa": "Rectangue arondi",
+            "vls": "Afgeronde rechthoek"
+        },
+        "shape.stadium": {
+            "wa": "Ståde (Pilule)",
+            "vls": "Stadion (Pilvorm)"
+        },
+        "shape.subroutine": {
+            "wa": "Dizo-routine (Dobe boird)",
+            "vls": "Subroutine (Dubbele rand)"
+        },
+        "shape.database": {
+            "wa": "Båze di dnêyes (Cilinde)",
+            "vls": "Database (Cilinder)"
+        },
+        "shape.hexagon": {
+            "wa": "Egzagone (Shîj coines)",
+            "vls": "Zeshoek (Hexagon)"
+        },
+        "shape.parallelogram": {
+            "wa": "Paralelogram (Intrêye/Rexhowe)",
+            "vls": "Parallellogram (In-/Uitvoer)"
+        },
+        "shape.trapezoid": {
+            "wa": "Trapeze",
+            "vls": "Trapezium"
+        },
+        "shape.circle": {
+            "wa": "Ceke",
+            "vls": "Cirkel"
+        },
+        "shape.flag": {
+            "wa": "Drapea (Asimetrike)",
+            "vls": "Vlag (Asymmetrisch)"
+        },
+        "shape.image": {
+            "wa": "Imådje",
+            "vls": "Afbeelding"
+        },
+        "free_style.dashed": {
+            "wa": "Piketêye",
+            "vls": "Stippellijn"
+        },
+        "free_style.solid": {
+            "wa": "Pline",
+            "vls": "Doorlopend"
+        },
+        "free_style.dotted": {
+            "wa": "Pontiyêye",
+            "vls": "Punten"
+        },
+        "color.default": {
+            "wa": "Prémetou",
+            "vls": "Standaard"
+        },
+        "color.gray": {
+            "wa": "Gris",
+            "vls": "Grijs"
+        },
+        "color.blue": {
+            "wa": "Bleu",
+            "vls": "Blauw"
+        },
+        "color.green": {
+            "wa": "Vert",
+            "vls": "Groen"
+        },
+        "color.orange": {
+            "wa": "Orandje",
+            "vls": "Oranje"
+        },
+        "color.red": {
+            "wa": "Rodje",
+            "vls": "Rood"
+        },
+        "dialog.warning": {
+            "wa": "Asteme",
+            "vls": "Waarschuwing"
+        },
+        "dialog.error": {
+            "wa": "Aroke",
+            "vls": "Fout"
+        },
+        "dialog.success": {
+            "wa": "Reysî",
+            "vls": "Gelukt"
+        },
+        "dialog.cancel": {
+            "wa": "Rinoncî",
+            "vls": "Annuleren"
+        },
+        "dialog.add": {
+            "wa": "Radjouter",
+            "vls": "Toevoegen"
+        },
+        "dialog.delete": {
+            "wa": "Disfacer",
+            "vls": "Verwijderen"
+        },
+        "dialog.save_all": {
+            "wa": "Schaper tot",
+            "vls": "Alles opslaan"
+        },
+        "dialog.no_flowchart.title": {
+            "wa": "Nole djivêye di flux tchoezeye",
+            "vls": "Geen stroomdiagram gekozen"
+        },
+        "dialog.no_flowchart.message": {
+            "wa": "Tchoezixhoz d' abôrd ene djivêye di flux egzistante el djivêye ou fijhoz nd ene novele.",
+            "vls": "Kies eerst een bestaand stroomdiagram uit de lijst of maak een nieuw aan."
+        },
+        "dialog.empty_flowchart.title": {
+            "wa": "Vude djivêye di flux",
+            "vls": "Leeg stroomdiagram"
+        },
+        "dialog.empty_flowchart.message": {
+            "wa": "Li djivêye di flux active est vude. Tchoezixhoz ene ôte djivêye ou radjoutez do contnou.",
+            "vls": "Het actieve stroomdiagram is leeg. Kies een ander stroomdiagram of voeg inhoud toe."
+        },
+        "dialog.open_note_first": {
+            "wa": "Drovoz ou tchoezixhoz d' abôrd ene note.",
+            "vls": "Open of kies eerst een notitie."
+        },
+        "dialog.open_file_to_export": {
+            "wa": "Drovoz d' abôrd on fitchî po poleur eporter.",
+            "vls": "Open eerst een bestand om te kunnen exporteren."
+        },
+        "dialog.file_read_error": {
+            "wa": "N' a nén savou lére li fitchî: {error}",
+            "vls": "Kon bestand niet lezen: {error}"
+        },
+        "dialog.file_save_error": {
+            "wa": "N' a nén savou schaper l' fitchî: {error}",
+            "vls": "Kon bestand niet opslaan: {error}"
+        },
+        "dialog.select_vault_folder": {
+            "wa": "Tchoezi l' ridant do Cofre",
+            "vls": "Kies Kluismap"
+        },
+        "dialog.note_vars.title": {
+            "wa": "Variåves del Note - {filename}",
+            "vls": "Notitie-variabelen - {filename}"
+        },
+        "dialog.note_vars.info": {
+            "wa": "Apontyîz les variåves po ç' dizo-flux ci (YAML Frontmatter):",
+            "vls": "Stel variabelen in voor deze sub-workflow (YAML Frontmatter):"
+        },
+        "dialog.note_vars.key_placeholder": {
+            "wa": "MV_no",
+            "vls": "MV_naam"
+        },
+        "dialog.note_vars.val_placeholder": {
+            "wa": "Valixhance (metans T-01 / Mame)",
+            "vls": "Waarde (bv. T-01 / Moeder)"
+        },
+        "dialog.note_vars.default_key_1": {
+            "wa": "ôrdateu",
+            "vls": "tijdstempel"
+        },
+        "dialog.note_vars.default_key_2": {
+            "wa": "personaedje",
+            "vls": "personage"
+        },
+        "dialog.note_vars.default_val_2": {
+            "wa": "Mame",
+            "vls": "Moeder"
+        },
+        "dialog.note_vars.default_key_3": {
+            "wa": "fåze",
+            "vls": "fase"
+        },
+        "dialog.note_vars.default_val_3": {
+            "wa": "Blouke di cåzålité A",
+            "vls": "Causaliteitslus A"
+        },
+        "dialog.note_vars.add_btn": {
+            "wa": "+ Radjouter ene Variåve",
+            "vls": "+ Variabele toevoegen"
+        },
+        "dialog.note_vars.saved": {
+            "wa": "Variåves del note schapêyes avou succès !",
+            "vls": "Notitie-variabelen succesvol opgeslagen!"
+        },
+        "dialog.new_note.title": {
+            "wa": "Novele Note",
+            "vls": "Nieuwe Notitie"
+        },
+        "dialog.new_note.prompt": {
+            "wa": "Tapez l' tecse del note:",
+            "vls": "Geef notitietekst in:"
+        },
+        "dialog.edit_note.title": {
+            "wa": "Candjî l' Note",
+            "vls": "Notitie bewerken"
+        },
+        "dialog.edit_note.prompt": {
+            "wa": "Candjîz l' note (ou leyîz vude pol disfacer):",
+            "vls": "Bewerk notitie (of laat leeg om te verwijderen):"
+        },
+        "dialog.new_flowchart.title": {
+            "wa": "Novele Djivêye di Flux",
+            "vls": "Nieuw Stroomdiagram"
+        },
+        "dialog.new_flowchart.prompt": {
+            "wa": "Dinez l' no del novele djivêye di flux:",
+            "vls": "Geef naam van het nieuwe stroomdiagram in:"
+        },
+        "dialog.new_flowchart.exists": {
+            "wa": "Ci fitchî la egzistêye dedja.",
+            "vls": "Dit bestand bestaat al."
+        },
+        "dialog.edit_node.title": {
+            "wa": "Candjî l' Blok [{node_id}]",
+            "vls": "Blok [{node_id}] bewerken"
+        },
+        "dialog.edit_node.prompt": {
+            "wa": "Tecse do blok [{node_id}]:",
+            "vls": "Tekst van blok [{node_id}]:"
+        },
+        "dialog.edit_node.delete": {
+            "wa": "🗑 Disfacer l' blok",
+            "vls": "🗑 Blok verwijderen"
+        },
+        "dialog.edit_node.shape": {
+            "wa": "Fôme do blok:",
+            "vls": "Blokvorm:"
+        },
+        "dialog.edit_node.text": {
+            "wa": "Tecse dins l' blok:",
+            "vls": "Tekst in blok:"
+        },
+        "dialog.edit_node.vars": {
+            "wa": "Variåves do blok:",
+            "vls": "Blok-variabelen:"
+        },
+        "dialog.edit_node.add_var": {
+            "wa": "+ Variåve",
+            "vls": "+ Variabele"
+        },
+        "dialog.edit_node.no_vars": {
+            "wa": "Nole variåve di note",
+            "vls": "Geen notitie-variabelen"
+        },
+        "dialog.edit_node.edges": {
+            "wa": "Loyéns:",
+            "vls": "Verbindingen:"
+        },
+        "dialog.edit_node.add_edge": {
+            "wa": "+ Loyén",
+            "vls": "+ Verbinding"
+        },
+        "dialog.edit_node.no_edges": {
+            "wa": "Nol loyén d' acoplé a ç' blok ci.",
+            "vls": "Geen verbindingen gekoppeld aan dit blok."
+        },
+        "dialog.edit_edge.visible": {
+            "wa": "Veyåve",
+            "vls": "Zichtbaar"
+        },
+        "dialog.edit_edge.invisible": {
+            "wa": "Nén veyåve",
+            "vls": "Onzichtbaar"
+        },
+        "dialog.edit_edge.loop": {
+            "wa": "Blouke / Ritoû",
+            "vls": "Lus / Terugkoppeling"
+        },
+        "dialog.edit_edge.badge_free": {
+            "wa": "[LIBE]",
+            "vls": "[VRIJ]"
+        },
+        "dialog.edit_edge.lbl": {
+            "wa": "Etikete:",
+            "vls": "Label:"
+        },
+        "dialog.edit_edge.lbl_ph": {
+            "wa": "Tecse...",
+            "vls": "Tekst..."
+        },
+        "dialog.add_edge.title": {
+            "wa": "Radjouter on loyén dispoy [{node_id}]",
+            "vls": "Verbinding toevoegen vanaf [{node_id}]"
+        },
+        "dialog.add_edge.target": {
+            "wa": "Blok såme",
+            "vls": "Doelblok"
+        },
+        "dialog.add_edge.no_targets": {
+            "wa": "Nol ôte blok di disponibe",
+            "vls": "Geen andere blokken beschikbaar"
+        },
+        "dialog.add_edge.type": {
+            "wa": "Sôre di loyén:",
+            "vls": "Type verbinding:"
+        },
+        "dialog.add_edge.opt_std_arrow": {
+            "wa": "Prémetowe fletche (-->)",
+            "vls": "Standaard pijl (-->)"
+        },
+        "dialog.add_edge.opt_invis_line": {
+            "wa": "Nén veyåve roye (~~~)",
+            "vls": "Onzichtbare lijn (~~~)"
+        },
+        "dialog.add_edge.opt_dash_arrow": {
+            "wa": "Libe piketêye fletche (-.-> %%*)",
+            "vls": "Vrije stippelpijl (-.-> %%*)"
+        },
+        "dialog.add_edge.opt_std_line": {
+            "wa": "Prémetowe roye (---)",
+            "vls": "Standaard lijn (---)"
+        },
+        "dialog.add_edge.opt_free_arrow": {
+            "wa": "Libe fletche (--> %%*)",
+            "vls": "Vrije pijl (--> %%*)"
+        },
+        "dialog.add_edge.opt_free_line": {
+            "wa": "Libe roye (--- %%*)",
+            "vls": "Vrije lijn (--- %%*)"
+        },
+        "dialog.add_edge.label": {
+            "wa": "Etikete sol roye (opcionel):",
+            "vls": "Label op lijn (optioneel):"
+        },
+        "dialog.add_edge.label_ph": {
+            "wa": "Metans OYI, NENI ou tecse...",
+            "vls": "Bv. JA, NEE of tekst..."
+        },
+        "dialog.add_edge.invalid_target": {
+            "wa": "Tchoezixhoz d' abôrd on blok såme valide.",
+            "vls": "Kies eerst een geldig doelblok."
+        },
+        "dialog.add_node.title": {
+            "wa": "Radjouter on novea blok",
+            "vls": "Nieuw blok toevoegen"
+        },
+        "dialog.add_node.text": {
+            "wa": "Tecse dins l' blok:",
+            "vls": "Tekst in blok:"
+        },
+        "dialog.add_node.text_ph": {
+            "wa": "Tapez l' tecse pol blok...",
+            "vls": "Geef tekst voor het blok in..."
+        },
+        "dialog.add_node.browse": {
+            "wa": "Foyter...",
+            "vls": "Bladeren..."
+        },
+        "dialog.add_node.caption": {
+            "wa": "Ledjinde opcionel dizo l' imådje...",
+            "vls": "Optioneel onderschrift onder afbeelding..."
+        },
+        "dialog.add_node.shape": {
+            "wa": "Fôme do blok:",
+            "vls": "Blokvorm:"
+        },
+        "dialog.add_node.parent": {
+            "wa": "Loyî dispoy èn egzistant blok:",
+            "vls": "Verbinden vanaf bestaand blok:"
+        },
+        "dialog.add_node.no_parent": {
+            "wa": "(Nouk - blok tot seu)",
+            "vls": "(Geen - los blok)"
+        },
+        "dialog.add_node.split": {
+            "wa": "Pårti / novele coxhe",
+            "vls": "Splitsen / nieuwe vertakking"
+        },
+        "dialog.add_node.arrow": {
+            "wa": "Sôre di fletche:",
+            "vls": "Pijltype:"
+        },
+        "dialog.add_node.label": {
+            "wa": "Tecse sol fletche (opcionel):",
+            "vls": "Tekst op pijl (optioneel):"
+        },
+        "dialog.add_node.label_ph": {
+            "wa": "Metans OYI, NENI...",
+            "vls": "Bv. JA, NEE..."
+        },
+        "dialog.add_node.btn": {
+            "wa": "+ Radjouter l' blok",
+            "vls": "+ Blok toevoegen"
+        },
+        "dialog.add_node.img": {
+            "wa": "Tchoezi ene imådje",
+            "vls": "Kies afbeelding"
+        },
+        "dialog.add_node.img_filter": {
+            "wa": "Imådjes",
+            "vls": "Afbeeldingen"
+        },
+        "dialog.add_node.empty_text": {
+            "wa": "Tapez d' abôrd on tecse ou tchoezixhoz ene imådje pol blok.",
+            "vls": "Geef eerst een tekst of afbeelding in voor het blok."
+        },
+        "dialog.new_subgraph.title": {
+            "wa": "Fé on Dzo-grafike",
+            "vls": "Subgraaf maken"
+        },
+        "dialog.new_subgraph.prompt": {
+            "wa": "Dinez on tite pol novea dzo-grafike:",
+            "vls": "Geef titel in voor de nieuwe subgraaf:"
+        },
+        "dialog.new_subgraph.default_title": {
+            "wa": "Novea Dzo-grafike",
+            "vls": "Nieuwe Subgraaf"
+        },
+        "dialog.subgraph_edit.title": {
+            "wa": "Candjî l' dzo-grafike [{sg_id}]",
+            "vls": "Subgraaf [{sg_id}] bewerken"
+        },
+        "dialog.subgraph_edit.label": {
+            "wa": "Tite do dzo-grafike [{sg_id}]:",
+            "vls": "Titel van subgraaf [{sg_id}]:"
+        },
+        "dialog.subgraph_edit.delete_chk": {
+            "wa": "Disfacer l' dzo-grafike (les bloks dimornut wårdés)",
+            "vls": "Subgraaf verwijderen (blokken blijven bewaard)"
+        },
+        "start.subtitle": {
+            "wa": "Tchoezixhoz ene djivêye di flux egzistante di vosse cofre ou fijhoz nd ene novele.",
+            "vls": "Kies een bestaand stroomdiagram uit je kluis of maak een nieuw aan."
+        },
+        "start.existing_files": {
+            "wa": "Djivêyes di flux egzistantes:",
+            "vls": "Bestaande stroomdiagrammen:"
+        },
+        "start.btn_new": {
+            "wa": "+ Novele Djivêye di Flux",
+            "vls": "+ Nieuw Stroomdiagram"
+        },
+        "start.no_files": {
+            "wa": "Nol fitchî .md di trové dins ci cofre ci.",
+            "vls": "Geen .md bestanden gevonden in deze kluis."
+        },
+        "dialog.export_ps.title": {
+            "wa": "Eporter l' Djivêye di Flux come PostScript",
+            "vls": "Stroomdiagram exporteren als PostScript"
+        },
+        "dialog.export_ps.filetype": {
+            "wa": "Fitchî PostScript (*.ps)",
+            "vls": "PostScript-bestand (*.ps)"
+        },
+        "dialog.export_ps.saved": {
+            "wa": "Fitchî PostScript schapé:\n{path}",
+            "vls": "PostScript-bestand opgeslagen:\n{path}"
+        },
+        "dialog.export_ps.empty": {
+            "wa": "Li fitchî a dmoré vude après l' sicrijhaedje.",
+            "vls": "Het bestand is na het schrijven leeg gebleven."
+        },
+        "dialog.export_failed": {
+            "wa": "L' epoirtaedje a fwait berwete: {error}",
+            "vls": "Exporteren mislukt: {error}"
+        },
+        "dialog.image.title": {
+            "wa": "Imådje e Plinne Grandeu",
+            "vls": "Volledige afbeelding"
+        },
+        "dialog.image.not_found": {
+            "wa": "Fitchî imådje nén trové ou måva tchmin:\n{path}",
+            "vls": "Afbeeldingsbestand niet gevonden of ongeldig pad:\n{path}"
+        },
+        "dialog.image.load_failed": {
+            "wa": "N' a nén savou tcherdjî l' imådje: {error}",
+            "vls": "Kon afbeelding niet laden: {error}"
+        },
+        "node.default.yes_action": {
+            "wa": "Accion Oyi",
+            "vls": "Ja-actie"
+        },
+        "node.default.no_action": {
+            "wa": "Accion Neni",
+            "vls": "Nee-actie"
+        },
+        "edge.default.yes": {
+            "wa": "OYI",
+            "vls": "JA"
+        },
+        "edge.default.no": {
+            "wa": "NENI",
+            "vls": "NEE"
+        },
+        "template.frontmatter_timestamp_key": {
+            "wa": "ôrdateu",
+            "vls": "tijdstempel"
+        },
+        "template.node.start": {
+            "wa": "Cominçmint",
+            "vls": "Start"
+        },
+        "template.node.situation": {
+            "wa": "Situwåcion",
+            "vls": "Situatie"
+        },
+        "template.node.question": {
+            "wa": "Kesse?",
+            "vls": "Vraag?"
+        },
+        "template.node.action_yes": {
+            "wa": "Accion OYI",
+            "vls": "Actie JA"
+        },
+        "template.node.action_no": {
+            "wa": "Accion NENI",
+            "vls": "Actie NEE"
+        },
+        "mermaid.section.styles": {
+            "wa": "1. STÎLES & CLASSDEFS",
+            "vls": "1. STIJLEN & CLASSDEFS"
+        },
+        "mermaid.section.subgraphs": {
+            "wa": "DZO-GRAFIKES",
+            "vls": "SUBGRAFEN"
+        },
+        "mermaid.section.notes": {
+            "wa": "NOTES",
+            "vls": "NOTITIES"
+        },
+        "mermaid.section.nodes": {
+            "wa": "2. DEFINIXHAS DES NUKS",
+            "vls": "2. KNOOPPUNTDEFINITIES"
+        },
+        "mermaid.section.node_vars": {
+            "wa": "VARIÅVES DES NUKS",
+            "vls": "KNOOPPUNTVARIABELEN"
+        },
+        "mermaid.section.edges": {
+            "wa": "3. LOYÉNS",
+            "vls": "3. VERBINDINGEN"
+        },
+        "log.icon_load_failed": {
+            "wa": "N' a nén savou tcherdjî l' imådjete: {error}",
+            "vls": "Kon icoon niet laden: {error}"
+        },
+        "log.save_settings_failed": {
+            "wa": "N' a nén savou schaper les apontiaedjes: {error}",
+            "vls": "Kon instellingen niet opslaan: {error}"
+        },
+        "log.open_folder_failed": {
+            "wa": "N' a nén savou drovi l' ridant: {error}",
+            "vls": "Kon map niet openen: {error}"
+        },
+        "log.bak_create_failed": {
+            "wa": "N' a nén savou fé l' fitchî .bak: {error}",
+            "vls": "Kon .bak-bestand niet aanmaken: {error}"
+        },
+        "log.image_copy_failed": {
+            "wa": "N' a nén savou copyî l' imådje: {error}",
+            "vls": "Kon afbeelding niet kopiëren: {error}"
+        },
+        "stats.summary": {
+            "wa": "Nuks: {nodes} | Loyéns: {edges}",
+            "vls": "Knooppunten: {nodes} | Verbindingen: {edges}"
+        },
+        "status.render_ok": {
+            "wa": "Zoum: {zoom}% | Håyné pa l' routeu e muchete !",
+            "vls": "Zoom: {zoom}% | Gerenderd via gecachete router!"
+        },
+        "status.render_warning": {
+            "wa": "Zoum: {zoom}% | {count} roye(s) nén riconoxhowe(s), metans roye {line}: {snippet}",
+            "vls": "Zoom: {zoom}% | {count} regel(s) niet herkend, o.a. regel {line}: {snippet}"
+        }
+    }
+}
