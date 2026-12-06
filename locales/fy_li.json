@@ -1,0 +1,847 @@
+{
+  "supported_languages": {
+    "fy": "Frysk",
+    "li": "Limburgs"
+  },
+  "extra_aliases": {
+    "frisian": "fy",
+    "fries": "fy",
+    "limburgish": "li",
+    "limburgs": "li",
+    "plat": "li"
+  },
+    "entries": {
+        "app.title": {
+            "fy": "MagmaFlow - Lokale offline-streamdiagram-bewurker",
+            "li": "MagmaFlow - Lokale offline-stroumdiagram-bewirker"
+        },
+        "app.name": {
+            "fy": "MagmaFlow",
+            "li": "MagmaFlow"
+        },
+        "btn.show_code": {
+            "fy": "▶ Koade toane",
+            "li": "▶ Code tuine"
+        },
+        "btn.hide_code": {
+            "fy": "◀ Koade ferbergje",
+            "li": "◀ Code verberge"
+        },
+        "btn.save": {
+            "fy": "Bewarje",
+            "li": "Opsjlaon"
+        },
+        "btn.layout_flowchart": {
+            "fy": "Streamdiagram",
+            "li": "Stroumdiagram"
+        },
+        "btn.layout_network_graph": {
+            "fy": "Netwurkgraaf",
+            "li": "Netwirkgraaf"
+        },
+        "btn.undo": {
+            "fy": "↶ Ungedien meitsje",
+            "li": "↶ Óngedaon make"
+        },
+        "btn.redo": {
+            "fy": "↷ Op 'e nij",
+            "li": "↷ Opnuuj"
+        },
+        "btn.clean_code": {
+            "fy": "✨ Opromje",
+            "li": "✨ Opsjoene"
+        },
+        "btn.export_mermaid": {
+            "fy": "📤 Mermaid-eksport",
+            "li": "📤 Mermaid-export"
+        },
+        "editor.quick_guide": {
+            "fy": "Fluchtoetsen: Ctrl+S = Bewarje & Renderje | Ctrl+Z = Ungedien | Ctrl+Y = Op 'e nij",
+            "li": "Sjneltoetse: Ctrl+S = Opsjlaon & Rendere | Ctrl+Z = Óngedaon | Ctrl+Y = Opnuuj"
+        },
+        "preview.tip_pan_mode": {
+            "fy": "Ferskowmodus (Kanvas ferpleatse)",
+            "li": "Sjlaipmodus (Canvas verplaatse)"
+        },
+        "preview.tip_select_mode": {
+            "fy": "Seleksjemodus (Kader lûke)",
+            "li": "Selectiemodus (Kader trèkke)"
+        },
+        "preview.btn_export": {
+            "fy": "Eksportearje",
+            "li": "Exporteer"
+        },
+        "preview.tip_export": {
+            "fy": "Eksportearje streamdiagram as ôfbylding of PostScript",
+            "li": "Exporteer stroumdiagram es aafbeelding of PostScript"
+        },
+        "preview.tip_sim_mode": {
+            "fy": "Wikselje tusken Streamdiagram- en Netwurkgraaf-werjefte",
+            "li": "Wissel tösje Stroumdiagram- en Netwirkgraaf-weergave"
+        },
+        "preview.lbl_sim_node_size": {
+            "fy": "Blokgrutte:",
+            "li": "Blokgruutde:"
+        },
+        "preview.lbl_language": {
+            "fy": "Taal",
+            "li": "Taal"
+        },
+        "ctx.add_node": {
+            "fy": "+ Nij blok tafoegje",
+            "li": "+ Nuuj blok toevoege"
+        },
+        "ctx.add_note": {
+            "fy": "📝 Nije notysje tafoegje",
+            "li": "📝 Nuuj notitie toevoege"
+        },
+        "ctx.reset_zoom": {
+            "fy": "🔍 Zoom weromsette (100%)",
+            "li": "🔍 Zoom hersjtèlle (100%)"
+        },
+        "menu.selection.delete": {
+            "fy": "🗑 Selektearre knooppunten wiskje",
+            "li": "🗑 Geselecteerde knooppunte ewegdoon"
+        },
+        "menu.selection.create_subgraph": {
+            "fy": "📦 Subgraaf meitsje fan seleksje",
+            "li": "📦 Subgraaf make van selectie"
+        },
+        "sidebar.btn_new": {
+            "fy": "+ Nij",
+            "li": "+ Nuuj"
+        },
+        "sidebar.tip_new": {
+            "fy": "Nij streamdiagram meitsje",
+            "li": "Nuuj stroumdiagram make"
+        },
+        "sidebar.btn_vault": {
+            "fy": "📁 Klûs",
+            "li": "📁 Kloes"
+        },
+        "sidebar.tip_vault": {
+            "fy": "Iepenje klûsmap yn ferkenner",
+            "li": "Äöpen kloesmap in verkènner"
+        },
+        "sidebar.btn_var": {
+            "fy": "⚙ Var",
+            "li": "⚙ Var"
+        },
+        "sidebar.tip_var": {
+            "fy": "Notysje-fariabelen bewurkje",
+            "li": "Notitie-variabele bewirke"
+        },
+        "sidebar.btn_change_vault": {
+            "fy": "📂 Oare Klûs kieze",
+            "li": "📂 Angere Kloes keze"
+        },
+        "sidebar.tip_change_vault": {
+            "fy": "Selektearje in oare klûsmap",
+            "li": "Kees 'n anger kloesmap"
+        },
+        "sidebar.lbl_files": {
+            "fy": "BESTANNEN",
+            "li": "BESJTANJE"
+        },
+        "sidebar.tip_refresh_files": {
+            "fy": "Bestânelist fernije",
+            "li": "Besjtanjelies vernuje"
+        },
+        "sidebar.sec_settings": {
+            "fy": "YNSTELLINGEN",
+            "li": "INSJTÈLLINGE"
+        },
+        "sidebar.sw_node_ids": {
+            "fy": "Blok-ID's toane",
+            "li": "Blok-ID's tuine"
+        },
+        "sidebar.sw_node_vars": {
+            "fy": "Blok-fariabelen toane",
+            "li": "Blok-variabele tuine"
+        },
+        "sidebar.sw_notes": {
+            "fy": "Notysjes toane",
+            "li": "Notities tuine"
+        },
+        "sidebar.lbl_theme": {
+            "fy": "Streamdiagram Kleuretema:",
+            "li": "Stroumdiagram Kleurethema:"
+        },
+        "sidebar.lbl_direction": {
+            "fy": "Streamrjochting:",
+            "li": "Stroumrichting:"
+        },
+        "sidebar.sw_center_parents": {
+            "fy": "Alderblokken sintrearje",
+            "li": "Aajerblök centrere"
+        },
+        "sidebar.sw_sort_whish": {
+            "fy": "Tûken tûk sortearje",
+            "li": "Tek sjlim sortere"
+        },
+        "sidebar.sec_free_lines": {
+            "fy": "FRIJE LINEN & ROUTING",
+            "li": "VRIEJE LIENE & ROUTING"
+        },
+        "sidebar.sw_ortho_lines": {
+            "fy": "Ortogonaal linen",
+            "li": "Orthogonaal liene"
+        },
+        "sidebar.lbl_free_style": {
+            "fy": "Styl frije linen:",
+            "li": "Sjtiel vrieje liene:"
+        },
+        "sidebar.lbl_free_color": {
+            "fy": "Kleur frije linen:",
+            "li": "Kleur vrieje liene:"
+        },
+        "status.ready": {
+            "fy": "Klear",
+            "li": "Vaerdig"
+        },
+        "status.mode_pan": {
+            "fy": "Modus: Ferskowmodus (Skerm ferpleatse)",
+            "li": "Modus: Sjlaipmodus (Sjerm verplaatse)"
+        },
+        "status.mode_select": {
+            "fy": "Modus: Seleksjemodus (Kader lûke)",
+            "li": "Modus: Selectiemodus (Kader trèkke)"
+        },
+        "status.select_or_create_flowchart": {
+            "fy": "Selektearje earst in streamdiagram of meitsje in nije oan",
+            "li": "Kees iersj e stroumdiagram of maak e nuuj aan"
+        },
+        "status.select_in_list_or_create": {
+            "fy": "Selektearje earst in streamdiagram yn 'e list of meitsje in nije oan",
+            "li": "Kees iersj e stroumdiagram in de lies of maak e nuuj aan"
+        },
+        "status.zoom_coords": {
+            "fy": "Zoom: {zoom}% | X: {x} | Y: {y}",
+            "li": "Zoom: {zoom}% | X: {x} | Y: {y}"
+        },
+        "status.zoom_only": {
+            "fy": "Zoom: {zoom}%",
+            "li": "Zoom: {zoom}%"
+        },
+        "status.code_cleaned": {
+            "fy": "Koade opromme yn kreasse seksjes ynklusyf subgrafen!",
+            "li": "Code opgesjoend in nette secties inclusief subgrafe!"
+        },
+        "status.undo_done": {
+            "fy": "Ungedien makke",
+            "li": "Óngedaon gemaak"
+        },
+        "status.redo_done": {
+            "fy": "Op 'e nij útfierd",
+            "li": "Opnuuj oetgeveurd"
+        },
+        "status.selected_nodes": {
+            "fy": "Selektearre knooppunten ({count}): {nodes}",
+            "li": "Geselecteerde knooppunte ({count}): {nodes}"
+        },
+        "status.no_nodes_in_selection": {
+            "fy": "Gjin knooppunten binnen seleksjekader fûn.",
+            "li": "Gein knooppunte binne selectiekader gevónje."
+        },
+        "label.curve_value": {
+            "fy": "Bochte: {value}",
+            "li": "Boch: {value}"
+        },
+        "label.corner_radius_value": {
+            "fy": "Hoekôfrûning: {value}px",
+            "li": "Hookaafrunjing: {value}px"
+        },
+        "label.block_width_value": {
+            "fy": "Blokbreedte: {value}px",
+            "li": "Blokbreidde: {value}px"
+        },
+        "direction.td": {
+            "fy": "TD / TB (Boppe -> Under)",
+            "li": "TD / TB (Baove -> Ónger)"
+        },
+        "direction.lr": {
+            "fy": "LR (Lofts -> Rjochts)",
+            "li": "LR (Links -> Rechs)"
+        },
+        "direction.bt": {
+            "fy": "BT (Under -> Boppe)",
+            "li": "BT (Ónger -> Baove)"
+        },
+        "direction.rl": {
+            "fy": "RL (Rjochts -> Lofts)",
+            "li": "RL (Rechs -> Links)"
+        },
+        "shape.rect": {
+            "fy": "Rjochthoeke (Standert)",
+            "li": "Rechhook (Sjtaandaard)"
+        },
+        "shape.rhombus": {
+            "fy": "Rút (Beslissing / Fraach)",
+            "li": "Roet (Besjlissing / Vraog)"
+        },
+        "shape.round": {
+            "fy": "Ofrûne rjochthoeke",
+            "li": "Aafgerónje rechhook"
+        },
+        "shape.stadium": {
+            "fy": "Stadion (Pilfoarm)",
+            "li": "Stadion (Pilvörm)"
+        },
+        "shape.subroutine": {
+            "fy": "Subroutine (Dûbele râne)",
+            "li": "Subroutine (Dóbbele rand)"
+        },
+        "shape.database": {
+            "fy": "Database (Silinder)",
+            "li": "Database (Cilinder)"
+        },
+        "shape.hexagon": {
+            "fy": "Seishoeke (Heksagon)",
+            "li": "Zèshook (Hexagon)"
+        },
+        "shape.parallelogram": {
+            "fy": "Parallellogram (Yn-/Utfier)",
+            "li": "Parallellogram (In-/Oetveur)"
+        },
+        "shape.trapezoid": {
+            "fy": "Trapezium",
+            "li": "Trapezium"
+        },
+        "shape.circle": {
+            "fy": "Sirkel",
+            "li": "Cirkel"
+        },
+        "shape.flag": {
+            "fy": "Flagge (Asymmetrisk)",
+            "li": "Vlag (Asymmetrisch)"
+        },
+        "shape.image": {
+            "fy": "Ofbylding",
+            "li": "Aafbeelding"
+        },
+        "free_style.dashed": {
+            "fy": "Stippelline",
+            "li": "Sjtippellien"
+        },
+        "free_style.solid": {
+            "fy": "Trochrinnend",
+            "li": "Ónóngerbraoke"
+        },
+        "free_style.dotted": {
+            "fy": "Punten",
+            "li": "Punte"
+        },
+        "color.default": {
+            "fy": "Standert",
+            "li": "Sjtaandaard"
+        },
+        "color.gray": {
+            "fy": "Griis",
+            "li": "Gries"
+        },
+        "color.blue": {
+            "fy": "Blau",
+            "li": "Blauw"
+        },
+        "color.green": {
+            "fy": "Grien",
+            "li": "Greun"
+        },
+        "color.orange": {
+            "fy": "Oranje",
+            "li": "Oranje"
+        },
+        "color.red": {
+            "fy": "Read",
+            "li": "Roed"
+        },
+        "dialog.warning": {
+            "fy": "Warskôging",
+            "li": "Waorsjuwing"
+        },
+        "dialog.error": {
+            "fy": "Flater",
+            "li": "Fout"
+        },
+        "dialog.success": {
+            "fy": "Slagge",
+            "li": "Succes"
+        },
+        "dialog.cancel": {
+            "fy": "Annulearje",
+            "li": "Annulere"
+        },
+        "dialog.add": {
+            "fy": "Tafoegje",
+            "li": "Toevoege"
+        },
+        "dialog.delete": {
+            "fy": "Wiskje",
+            "li": "Ewegdoon"
+        },
+        "dialog.save_all": {
+            "fy": "Alles bewarje",
+            "li": "Alles opsjlaon"
+        },
+        "dialog.no_flowchart.title": {
+            "fy": "Gjin streamdiagram selektearre",
+            "li": "Gein stroumdiagram geselecteerd"
+        },
+        "dialog.no_flowchart.message": {
+            "fy": "Selektearje earst in besteand streamdiagram út 'e list of meitsje in nije oan.",
+            "li": "Kees iersj e besjtaond stroumdiagram oet de lies of maak e nuuj aan."
+        },
+        "dialog.empty_flowchart.title": {
+            "fy": "Leech streamdiagram",
+            "li": "Laeg stroumdiagram"
+        },
+        "dialog.empty_flowchart.message": {
+            "fy": "It aktive streamdiagram is leech. Selektearje in oar streamdiagram of foegje ynhâld ta.",
+            "li": "'t Actief stroumdiagram is laeg. Kees 'n anger stroumdiagram of voeg inhawd toe."
+        },
+        "dialog.open_note_first": {
+            "fy": "Iepenje of kies earst in notysje.",
+            "li": "Äöpen of kees iersj 'n notitie."
+        },
+        "dialog.open_file_to_export": {
+            "fy": "Iepenje earst in bestân om eksportearje te kinnen.",
+            "li": "Äöpen iersj e besjtand óm te kónne exportere."
+        },
+        "dialog.file_read_error": {
+            "fy": "Koe bestân net lêze: {error}",
+            "li": "Kós besjtand neet laeze: {error}"
+        },
+        "dialog.file_save_error": {
+            "fy": "Koe bestân net bewarje: {error}",
+            "li": "Kós besjtand neet opsjlaon: {error}"
+        },
+        "dialog.select_vault_folder": {
+            "fy": "Selektearje Klûsmap",
+            "li": "Kees Kloesmap"
+        },
+        "dialog.note_vars.title": {
+            "fy": "Notysje Fariabelen - {filename}",
+            "li": "Notitie Variabele - {filename}"
+        },
+        "dialog.note_vars.info": {
+            "fy": "Stel fariabelen yn foar dizze sub-workflow (YAML Frontmatter):",
+            "li": "Sjtèl variabele in veur dees sub-workflow (YAML Frontmatter):"
+        },
+        "dialog.note_vars.key_placeholder": {
+            "fy": "MV_namme",
+            "li": "MV_naam"
+        },
+        "dialog.note_vars.val_placeholder": {
+            "fy": "Wearde (byg. T-01 / Mem)",
+            "li": "Waerde (bv. T-01 / Moder)"
+        },
+        "dialog.note_vars.default_key_1": {
+            "fy": "tiidstimpel",
+            "li": "tiedsjtempel"
+        },
+        "dialog.note_vars.default_key_2": {
+            "fy": "personaazje",
+            "li": "personage"
+        },
+        "dialog.note_vars.default_val_2": {
+            "fy": "Mem",
+            "li": "Moder"
+        },
+        "dialog.note_vars.default_key_3": {
+            "fy": "faze",
+            "li": "fase"
+        },
+        "dialog.note_vars.default_val_3": {
+            "fy": "Kausaliteitslus A",
+            "li": "Causaliteitslus A"
+        },
+        "dialog.note_vars.add_btn": {
+            "fy": "+ Fariabele Tafoegje",
+            "li": "+ Variabele Toevoege"
+        },
+        "dialog.note_vars.saved": {
+            "fy": "Notysje-fariabelen mei sukses bewarre!",
+            "li": "Notitie-variabele mit succes opgesjlage!"
+        },
+        "dialog.new_note.title": {
+            "fy": "Nije Notysje",
+            "li": "Nuuj Notitie"
+        },
+        "dialog.new_note.prompt": {
+            "fy": "Fier notysjetekst yn:",
+            "li": "Veur notitieteks in:"
+        },
+        "dialog.edit_note.title": {
+            "fy": "Notysje Bewurkje",
+            "li": "Notitie Bewirke"
+        },
+        "dialog.edit_note.prompt": {
+            "fy": "Bewurkje notysje (of lit leech om te wiskjen):",
+            "li": "Bewirk notitie (of laot laeg óm eweg te doon):"
+        },
+        "dialog.new_flowchart.title": {
+            "fy": "Nij Streamdiagram",
+            "li": "Nuuj Stroumdiagram"
+        },
+        "dialog.new_flowchart.prompt": {
+            "fy": "Fier namme fan it nije streamdiagram yn:",
+            "li": "Veur naam van 't nuuj stroumdiagram in:"
+        },
+        "dialog.new_flowchart.exists": {
+            "fy": "Dit bestân bestiet al.",
+            "li": "Dit besjtand besjteit al."
+        },
+        "dialog.edit_node.title": {
+            "fy": "Blok [{node_id}] Bewurkje",
+            "li": "Blok [{node_id}] Bewirke"
+        },
+        "dialog.edit_node.prompt": {
+            "fy": "Tekst fan blok [{node_id}]:",
+            "li": "Teks van blok [{node_id}]:"
+        },
+        "dialog.edit_node.delete": {
+            "fy": "🗑 Blok wiskje",
+            "li": "🗑 Blok ewegdoon"
+        },
+        "dialog.edit_node.shape": {
+            "fy": "Blokfoarm:",
+            "li": "Blokvörm:"
+        },
+        "dialog.edit_node.text": {
+            "fy": "Tekst yn blok:",
+            "li": "Teks in blok:"
+        },
+        "dialog.edit_node.vars": {
+            "fy": "Blok-fariabelen:",
+            "li": "Blok-variabele:"
+        },
+        "dialog.edit_node.add_var": {
+            "fy": "+ Fariabele",
+            "li": "+ Variabele"
+        },
+        "dialog.edit_node.no_vars": {
+            "fy": "Gjin notysje-fariabelen",
+            "li": "Gein notitie-variabele"
+        },
+        "dialog.edit_node.edges": {
+            "fy": "Ferbinings:",
+            "li": "Verbinjinge:"
+        },
+        "dialog.edit_node.add_edge": {
+            "fy": "+ Ferbining",
+            "li": "+ Verbinjing"
+        },
+        "dialog.edit_node.no_edges": {
+            "fy": "Gjin ferbinings keppele oan dit blok.",
+            "li": "Gein verbinjinge gekoppeld aan dit blok."
+        },
+        "dialog.edit_edge.visible": {
+            "fy": "Sichtber",
+            "li": "Zichbaar"
+        },
+        "dialog.edit_edge.invisible": {
+            "fy": "Unsichtber",
+            "li": "Ónzichbaar"
+        },
+        "dialog.edit_edge.loop": {
+            "fy": "Lus / Weromkeppeling",
+            "li": "Lus / Trökkoppeling"
+        },
+        "dialog.edit_edge.badge_free": {
+            "fy": "[FRIJ]",
+            "li": "[VRIE]"
+        },
+        "dialog.edit_edge.lbl": {
+            "fy": "Label:",
+            "li": "Label:"
+        },
+        "dialog.edit_edge.lbl_ph": {
+            "fy": "Tekst...",
+            "li": "Teks..."
+        },
+        "dialog.add_edge.title": {
+            "fy": "Ferbining tafoegje fanôf [{node_id}]",
+            "li": "Verbinjing toevoege vanaaf [{node_id}]"
+        },
+        "dialog.add_edge.target": {
+            "fy": "Doelblok",
+            "li": "Doelblok"
+        },
+        "dialog.add_edge.no_targets": {
+            "fy": "Gjin oare blokken beskikber",
+            "li": "Gein anger blök besjikbaar"
+        },
+        "dialog.add_edge.type": {
+            "fy": "Type ferbining:",
+            "li": "Type verbinjing:"
+        },
+        "dialog.add_edge.opt_std_arrow": {
+            "fy": "Standert pylk (-->)",
+            "li": "Sjtaandaard piel (-->)"
+        },
+        "dialog.add_edge.opt_invis_line": {
+            "fy": "Unsichtbere line (~~~)",
+            "li": "Ónzichbaar lien (~~~)"
+        },
+        "dialog.add_edge.opt_dash_arrow": {
+            "fy": "Frije stippelpylk (-.-> %%*)",
+            "li": "Vrieje sjtippelpiel (-.-> %%*)"
+        },
+        "dialog.add_edge.opt_std_line": {
+            "fy": "Standert line (---)",
+            "li": "Sjtaandaard lien (---)"
+        },
+        "dialog.add_edge.opt_free_arrow": {
+            "fy": "Frije pylk (--> %%*)",
+            "li": "Vrieje piel (--> %%*)"
+        },
+        "dialog.add_edge.opt_free_line": {
+            "fy": "Frije line (--- %%*)",
+            "li": "Vrieje lien (--- %%*)"
+        },
+        "dialog.add_edge.label": {
+            "fy": "Label op line (opsjoneel):",
+            "li": "Label op lien (optioneel):"
+        },
+        "dialog.add_edge.label_ph": {
+            "fy": "Byg. JA, NEE of tekst...",
+            "li": "Bv. JAO, NEE of teks..."
+        },
+        "dialog.add_edge.invalid_target": {
+            "fy": "Selektearje earst in jildich doelblok.",
+            "li": "Kees iersj e geldig doelblok."
+        },
+        "dialog.add_node.title": {
+            "fy": "Nij blok tafoegje",
+            "li": "Nuuj blok toevoege"
+        },
+        "dialog.add_node.text": {
+            "fy": "Tekst yn blok:",
+            "li": "Teks in blok:"
+        },
+        "dialog.add_node.text_ph": {
+            "fy": "Fier tekst foar it blok yn...",
+            "li": "Veur teks veur 't blok in..."
+        },
+        "dialog.add_node.browse": {
+            "fy": "Blêdzje...",
+            "li": "Blajere..."
+        },
+        "dialog.add_node.caption": {
+            "fy": "Opsjoneel byskrift ûnder ôfbylding...",
+            "li": "Optioneel biesjrif ónger aafbeelding..."
+        },
+        "dialog.add_node.shape": {
+            "fy": "Blokfoarm:",
+            "li": "Blokvörm:"
+        },
+        "dialog.add_node.parent": {
+            "fy": "Ferbine fanôf besteand blok:",
+            "li": "Verbinje vanaaf besjtaond blok:"
+        },
+        "dialog.add_node.no_parent": {
+            "fy": "(Gjin - los blok)",
+            "li": "(Gein - los blok)"
+        },
+        "dialog.add_node.split": {
+            "fy": "Splitse / nije fertakking",
+            "li": "Sjplitse / nuuj vertakking"
+        },
+        "dialog.add_node.arrow": {
+            "fy": "Pylktype:",
+            "li": "Pieltype:"
+        },
+        "dialog.add_node.label": {
+            "fy": "Tekst op pylk (opsjoneel):",
+            "li": "Teks op piel (optioneel):"
+        },
+        "dialog.add_node.label_ph": {
+            "fy": "Byg. JA, NEE...",
+            "li": "Bv. JAO, NEE..."
+        },
+        "dialog.add_node.btn": {
+            "fy": "+ Blok tafoegje",
+            "li": "+ Blok toevoege"
+        },
+        "dialog.add_node.img": {
+            "fy": "Selektearje ôfbylding",
+            "li": "Kees aafbeelding"
+        },
+        "dialog.add_node.img_filter": {
+            "fy": "Ofbyldings",
+            "li": "Aafbeeldinge"
+        },
+        "dialog.add_node.empty_text": {
+            "fy": "Fier earst in tekst of ôfbylding yn foar it blok.",
+            "li": "Veur iersj 'n teks of aafbeelding in veur 't blok."
+        },
+        "dialog.new_subgraph.title": {
+            "fy": "Subgraaf Meitsje",
+            "li": "Subgraaf Make"
+        },
+        "dialog.new_subgraph.prompt": {
+            "fy": "Fier titel yn foar de nije subgraaf:",
+            "li": "Veur titel in veur de nuuj subgraaf:"
+        },
+        "dialog.new_subgraph.default_title": {
+            "fy": "Nije Subgraaf",
+            "li": "Nuuj Subgraaf"
+        },
+        "dialog.subgraph_edit.title": {
+            "fy": "Subgraaf [{sg_id}] bewurkje",
+            "li": "Subgraaf [{sg_id}] bewirke"
+        },
+        "dialog.subgraph_edit.label": {
+            "fy": "Titel fan subgraaf [{sg_id}]:",
+            "li": "Titel van subgraaf [{sg_id}]:"
+        },
+        "dialog.subgraph_edit.delete_chk": {
+            "fy": "Subgraaf wiskje (blokken bliuwe bewarre)",
+            "li": "Subgraaf ewegdoon (blök blieve behawwe)"
+        },
+        "start.subtitle": {
+            "fy": "Kies in besteand streamdiagram út dyn klûs of meitsje in nije oan.",
+            "li": "Kees e besjtaond stroumdiagram oet dien kloes of maak e nuuj aan."
+        },
+        "start.existing_files": {
+            "fy": "Besteande streamdiagrammen:",
+            "li": "Besjtaonde stroumdiagramme:"
+        },
+        "start.btn_new": {
+            "fy": "+ Nij Streamdiagram",
+            "li": "+ Nuuj Stroumdiagram"
+        },
+        "start.no_files": {
+            "fy": "Gjin .md bestannen fûn yn dizze klûs.",
+            "li": "Gein .md besjtanje gevónje in dees kloes."
+        },
+        "dialog.export_ps.title": {
+            "fy": "Eksportearje Streamdiagram as PostScript",
+            "li": "Exporteer Stroumdiagram es PostScript"
+        },
+        "dialog.export_ps.filetype": {
+            "fy": "PostScript Bestân (*.ps)",
+            "li": "PostScript Besjtand (*.ps)"
+        },
+        "dialog.export_ps.saved": {
+            "fy": "PostScript bestân bewarre:\n{path}",
+            "li": "PostScript besjtand opgesjlage:\n{path}"
+        },
+        "dialog.export_ps.empty": {
+            "fy": "It bestân is nei skriuwen leech bleaun.",
+            "li": "'t Besjtand is nao sjrieve laeg gebleve."
+        },
+        "dialog.export_failed": {
+            "fy": "Eksportearjen mislearre: {error}",
+            "li": "Exportere mislök: {error}"
+        },
+        "dialog.image.title": {
+            "fy": "Folsleine Ofbylding",
+            "li": "Volledige Aafbeelding"
+        },
+        "dialog.image.not_found": {
+            "fy": "Ofbyldingsbestân net fûn of ûnjildich paad:\n{path}",
+            "li": "Aafbeeldingsbesjtand neet gevónje of óngeljig paad:\n{path}"
+        },
+        "dialog.image.load_failed": {
+            "fy": "Koe ôfbylding net lade: {error}",
+            "li": "Kós aafbeelding neet laje: {error}"
+        },
+        "node.default.yes_action": {
+            "fy": "Ja-aksje",
+            "li": "Jao-actie"
+        },
+        "node.default.no_action": {
+            "fy": "Nee-aksje",
+            "li": "Nee-actie"
+        },
+        "edge.default.yes": {
+            "fy": "JA",
+            "li": "JAO"
+        },
+        "edge.default.no": {
+            "fy": "NEE",
+            "li": "NEE"
+        },
+        "template.frontmatter_timestamp_key": {
+            "fy": "tiidstimpel",
+            "li": "tiedsjtempel"
+        },
+        "template.node.start": {
+            "fy": "Begjin",
+            "li": "Sjtart"
+        },
+        "template.node.situation": {
+            "fy": "Situaasje",
+            "li": "Situatie"
+        },
+        "template.node.question": {
+            "fy": "Fraach?",
+            "li": "Vraog?"
+        },
+        "template.node.action_yes": {
+            "fy": "Aksje JA",
+            "li": "Actie JAO"
+        },
+        "template.node.action_no": {
+            "fy": "Aksje NEE",
+            "li": "Actie NEE"
+        },
+        "mermaid.section.styles": {
+            "fy": "1. STILEN & CLASSDEFS",
+            "li": "1. SJTIELEN & CLASSDEFS"
+        },
+        "mermaid.section.subgraphs": {
+            "fy": "SUBGRAFEN",
+            "li": "SUBGRAFE"
+        },
+        "mermaid.section.notes": {
+            "fy": "NOTYSJES",
+            "li": "NOTITIES"
+        },
+        "mermaid.section.nodes": {
+            "fy": "2. KNOOPPUNTDEFINYSJES",
+            "li": "2. KNOOPPUNTDEFINITIES"
+        },
+        "mermaid.section.node_vars": {
+            "fy": "KNOOPPUNTFARIABELEN",
+            "li": "KNOOPPUNTVARIABELE"
+        },
+        "mermaid.section.edges": {
+            "fy": "3. FERBININGS",
+            "li": "3. VERBINJINGE"
+        },
+        "log.icon_load_failed": {
+            "fy": "Koe ikoan net lade: {error}",
+            "li": "Kós icoon neet laje: {error}"
+        },
+        "log.save_settings_failed": {
+            "fy": "Koe ynstellingen net bewarje: {error}",
+            "li": "Kós insjtèllinge neet opsjlaon: {error}"
+        },
+        "log.open_folder_failed": {
+            "fy": "Koe map net iepenje: {error}",
+            "li": "Kós map neet äöpene: {error}"
+        },
+        "log.bak_create_failed": {
+            "fy": "Koe .bak bestân net oanmeitsje: {error}",
+            "li": "Kós .bak besjtand neet aanmake: {error}"
+        },
+        "log.image_copy_failed": {
+            "fy": "Koe ôfbylding net kopiearje: {error}",
+            "li": "Kós aafbeelding neet kopiëre: {error}"
+        },
+        "stats.summary": {
+            "fy": "Knooppunten: {nodes} | Ferbinings: {edges}",
+            "li": "Knooppunte: {nodes} | Verbinjinge: {edges}"
+        },
+        "status.render_ok": {
+            "fy": "Zoom: {zoom}% | Rendere fia gecachete router!",
+            "li": "Zoom: {zoom}% | Gerenderd via gecachete router!"
+        },
+        "status.render_warning": {
+            "fy": "Zoom: {zoom}% | {count} rigel(s) net werkend, û.o. rigel {line}: {snippet}",
+            "li": "Zoom: {zoom}% | {count} regel(s) neet herkènd, o.a. regel {line}: {snippet}"
+        }
+    }
+}

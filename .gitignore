@@ -1,0 +1,27 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtuele omgeving
+venv/
+
+# PyInstaller build mappen
+build/
+dist/
+*.spec
+
+.vscode/
+
+#files
+functie_index.py
+FUNCTIES.md
+regelteller.py
+bundle_for_notebook.py
+codebase.md
+githubcreate.bat
+push.bat
+
+
+#persoonlijk
+Aantekeningen/
