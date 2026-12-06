@@ -1,315 +1,215 @@
-# 🌋 MagmaFlow - Local Offline Flowchart Editor
+# MagmaFlow - Local Offline Flowchart Editor
 
 ![MagmaFlow screenshot](images/screenshotmagma1.png)
 
-MagmaFlow is a local, offline graphical editor and visualization tool for **Mermaid.js-based flowcharts**. It combines structured plain-text editing with an interactive canvas and a local Markdown file vault. No account or internet connection is required.
+**MagmaFlow** is a local, multilingual, and completely offline graphical editor and visualization tool for **Mermaid.js-based flowcharts**. It combines structured plain-text editing (Markdown & YAML frontmatter) with an interactive rendering engine and a physics-based simulation mode (Network Graph).
+
+---
 
 ## Table of Contents
 
-1. [Features](#features)
-2. [Requirements](#requirements)
-3. [Installation](#installation)
-4. [Running MagmaFlow](#running-magmaflow)
-5. [User Interface](#user-interface)
-6. [Mermaid and MagmaFlow Syntax](#mermaid-and-magmaflow-syntax)
-7. [Settings](#settings)
-8. [Keyboard Shortcuts](#keyboard-shortcuts)
-9. [Exporting and Saving](#exporting-and-saving)
-10. [Building a Windows Executable](#building-a-windows-executable)
-11. [Project Structure](#project-structure)
+1. [Features & Capabilities](#1featurescapabilities)
+2. [System Requirements & Installation](#2system-requirementsinstallation)
+3. [Project Structure](#3projectstructure)
+4. [User Interface](#4userinterface)
+5. [Mermaid & MagmaFlow Syntax](#5mermaidmagmaflowsyntax)
+   * [Block Shapes](#blockshapes)
+   * [Subgraphs](#subgraphs)
+   * [Styles & Coloring](#stylescoloring)
+   * [Orthogonal Routing (`%% ort`) & Free Lines](#orthogonalroutingortfreelines)
+   * [Note Labeling & Variables](#notelabelingvariables)
+6. [Settings & Multilingual Support (`i18n`)](#6settingsmultilingualsupporti18n)
+7. [Keyboard Shortcuts](#7keyboardshortcuts)
+8. [Exporting & Saving](#8exportingsaving)
+9. [Building to `.exe` (PyInstaller)](#9buildingtoexepyinstaller)
 
-## Features
+---
 
-- **Fully offline and local:** Data remains on your machine inside a configurable vault folder.
-- **Interactive canvas:** Pan, zoom, move nodes, and drag notes directly on the canvas.
-- **Advanced orthogonal routing:** Automatically routes lines around blocks with rounded corners and bridge-style crossings.
-- **YAML frontmatter:** Store per-flowchart settings and variables at the top of Markdown files.
-- **Simulation mode:** Switch to a force-directed network graph and scale nodes independently.
-- **Dynamic code highlighting:** Edit Mermaid code with immediate syntax highlighting and debounced rendering.
-- **Rich node content:** Support for actions, decisions, subroutines, databases, image cards, and notes.
-- **Multiple themes and languages:** Choose from built-in themes and interface translations.
-- **Undo and redo:** Restore previous versions of the current flowchart.
+## 1. Features & Capabilities
 
-## Requirements
+* **100% Offline & Local:** All flowcharts, assets, and settings (`settings.json`) stay locally on your machine inside your chosen Vault directory (defaults to `~/MagmaFlowVault`).
+* **Multilingual Interface & Custom Fonts:** Built-in language switching (`i18n.py` + extensible `locales/*.json` files) supporting English, Dutch, French, German, Spanish, Italian, Japanese, Arabic, Indonesian, Portuguese, Frisian, Limburgish, Sranantongo, Swedish, Finnish, Walloon, Flemish, and specialized writing systems (such as Javanese, Sindarin/Tengwar, and Klingon pIqaD) with custom `.ttf` fonts in `assets/fonts/`.
+* **Interactive Canvas & Selection Mode:** Zoom in/out toward the mouse cursor, pan across the canvas, drag floating note cards, or switch to Selection Mode (`Ctrl + G`) to box-select multiple nodes to delete them at once or group them into a subgraph.
+* **Subgraph Management:** Visually group related nodes into labeled containers directly from the canvas selection menu or in code, double-click/click subgraph headers to rename or ungroup them without losing blocks, and nest subgraphs cleanly.
+* **Advanced Orthogonal Routing:** Automatic right-angle alignment of connecting edges with obstacle avoidance, configurable corner radius, and automatic line-crossing bridges (`bridges`).
+* **Network Graph / Simulation Mode:** Toggle seamlessly between the structured **Flowchart** layout and an interactive physics-driven **Network Graph** (`sim_engine.py`) with hover tooltips and a live node-scale slider (`0.01x` to `7.5x`).
+* **YAML Frontmatter & Block Variables:** Store per-diagram display settings (`block_width`, `center_parents`, `sort_whish`, `ortho_lines`, `canvas_bg`, `edge_color`) and custom `MV_` variables at the top of your Markdown file.
+* **Dynamic Code Highlighting & Auto-Cleanup:** Real-time syntax highlighting in the editor with debounced rendering and a one-click cleanup tool that organizes your Mermaid code into structured sections (including subgraphs).
 
-- Python 3.10 or newer
-- Tkinter
-- CustomTkinter
-- Pillow
+---
 
-Python installations on Linux may require the system Tkinter package. For example, on Debian/Ubuntu:
+## 2. System Requirements & Installation
 
-```bash
-sudo apt install python3-tk
-```
+### Requirements
+* **Python 3.10** or higher.
+* Required Python packages: `customtkinter`, `pillow`.
 
-## Installation
-
-Clone the repository and move into the project directory:
+### Installing Dependencies
+Run the following command in your terminal or command prompt:
 
 ```bash
-git clone https://github.com/eohcim0-png/Magmaflow.git
-cd Magmaflow
-```
-
-Create and activate a virtual environment:
-
-### Windows
-
-```powershell
-py -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
 pip install customtkinter pillow
 ```
 
-### Linux / macOS
-
+### Running the Application
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install customtkinter pillow
-```
-
-## Running MagmaFlow
-
-From the project directory:
-
-### Windows
-
-```powershell
 python magmaflow.py
 ```
 
-### Linux / macOS
+---
 
-```bash
-python3 magmaflow.py
+## 3. Project Structure
+
+```text
+magmaflow/
+├── assets/
+│   └── fonts/           # Custom fonts for specialized scripts
+├── images/              # Icons, UI graphics, screenshots, and favicon
+├── locales/             # Additional language packs (*.json)
+├── blokvormen.py        # Rendering and sizing of all 12 block shapes
+├── exporter.py          # Export to standard Mermaid syntax
+├── i18n.py              # Core translation engine and language switcher
+├── layout.py            # Level and column calculation for flowcharts
+├── locales.py           # Loader for external language packs in locales/
+├── magmaflow.py         # Main application and file/canvas management
+├── mermaid_parser.py    # Parser for frontmatter, nodes, edges, subgraphs, and notes
+├── render.py            # Canvas rendering engine for blocks, edges, subgraphs, and notes
+├── router.py            # Orthogonal routing, corner rounding, and crossing bridges
+├── shapes.py            # Drawing helpers for rounded shapes and capsules
+├── sim_engine.py        # Physics engine for Network Graph simulation mode
+├── theme.py             # Color themes for canvas, blocks, and connections
+└── ui.py                # Sidebar, code editor, preview toolbar, and dialogs
 ```
 
-On its first run, MagmaFlow creates a vault directory at:
+---
 
-- Windows: `%USERPROFILE%\MagmaFlowVault`
-- Linux / macOS: `~/MagmaFlowVault`
+## 4. User Interface
 
-You can change the vault folder from the sidebar.
+The MagmaFlow interface is divided into three main sections:
 
-## User Interface
+1. **Left Sidebar:**
+   * **Vault & File Management:** Create a new flowchart (`+ New`), open the current Vault folder in your file explorer, edit note variables (`⚙ Var`), switch to a different Vault folder, or browse `.md` files.
+   * **Settings:** Toggle block IDs, block variables, and notes on/off, select a color theme, change flow direction, center parent blocks, enable smart branch sorting, and adjust block width.
+   * **Free Lines & Routing:** Toggle between orthogonal and free-form lines and configure corner radius, curve intensity (`free_line_curve`), line style, and color.
+2. **Center Column (Editor Frame):**
+   * Collapsible code editor (`Ctrl + E`) with syntax highlighting for YAML frontmatter and Mermaid code, complete with Undo/Redo buttons, code cleanup (`✨`), and standard Mermaid export.
+3. **Right Column (Preview Frame):**
+   * Interactive canvas with a toolbar for **Pan Mode** and **Selection Mode**, **Dark/Light** theme toggle, **Language** selector, toggle between **Flowchart** and **Network Graph** (including the node-size slider), and **Export**.
 
-The interface consists of three main areas:
+---
 
-1. **Sidebar:** Manage vault files, themes, flow direction, routing, node display, and line settings.
-2. **Editor:** Edit Mermaid code and YAML frontmatter with syntax highlighting.
-3. **Preview:** View and interact with the rendered flowchart on a canvas.
+## 5. Mermaid & MagmaFlow Syntax
 
-The preview toolbar provides code visibility, undo/redo, pan, selection, zoom, export, and network layout controls.
+### Block Shapes
+MagmaFlow supports twelve block shapes that are automatically parsed and drawn on the canvas:
 
-## Mermaid and MagmaFlow Syntax
-
-### Node Shapes
-
-| Syntax | Shape | Description |
+| Syntax | Shape Type | Description |
 | :--- | :--- | :--- |
 | `A["Text"]` | Rectangle | Standard action block |
-| `A("Text")` | Rounded rectangle / delay | Rounded action |
-| `A(["Text"])` | Stadium | Start or endpoint |
-| `A[["Text"]]` | Subroutine | Process block with double borders |
-| `A[("Text")]` | Database | Cylindrical storage |
+| `A("Text")` | Rounded | Block with rounded corners |
+| `A(["Text"])` | Stadium | Pill / Start & End point |
+| `A[["Text"]]` | Subroutine | Process block with double side borders |
+| `A[("Text")]` | Database | Cylinder / Data storage |
 | `A(("Text"))` | Circle | Circular node |
-| `A{"Text"}` | Diamond | Decision or question |
-| `A{{ "Text" }}` | Hexagon | Preparation or iteration |
-| `A[/Text/]` | Parallelogram | Input or output |
+| `A{"Text"}` | Rhombus | Decision / Question (automatically generates Yes/No branches when added via wizard) |
+| `A{{ "Text" }}` | Hexagon | Preparation or iteration step |
+| `A[/Text/]` | Parallelogram | Input / Output |
 | `A[\Text\]` | Trapezoid | Manual operation |
-| `A>Text]` | Flag | Notification or signal |
-| `A["img:photo.png\|Caption"]` | Image | Image card with an optional caption |
+| `A>Text]` | Flag | Notification / Signal |
+| `A["img:photo.png\|Caption"]` | Image | Image card loaded from `vault/assets/` with optional caption |
 
-### Styles and Colors
+### Subgraphs
+Group related blocks visually inside a titled container:
 
-Assign predefined classes to nodes:
+* **From the Canvas (Selection Mode):** Press `Ctrl + G` (or click the selection tool in the toolbar), drag a selection box around the blocks you want to group, and choose **Create subgraph from selection**.
+* **Editing & Deleting Subgraphs:** Click a subgraph header on the canvas to rename its title or delete the subgraph container while keeping all inner blocks intact.
+* **In Mermaid Code:** Define or nest subgraphs directly using standard Mermaid `subgraph ... end` syntax (the **Clean up** button automatically preserves and formats subgraph sections):
 
 ```mermaid
-classDef action fill:#1e3a8a,stroke:#3b82f6,stroke-width:2px,color:#fff;
-classDef decision fill:#854d0e,stroke:#eab308,stroke-width:2px,color:#fff;
-classDef start fill:#7f1d1d,stroke:#ef4444,stroke-width:2px,color:#fff;
-
-A["Start"] ::: start
-B["Process data"] ::: action
-C{"Approved?"} ::: decision
+subgraph sg1 [Group Title]
+    A
+    B
+end
 ```
 
-### Orthogonal Routing
-
-Use the `%% ort` comment tag to request orthogonal routing:
+### Styles & Coloring
+Assign predefined or theme-based `classDef` styles to blocks:
 
 ```mermaid
-A -.-> B %% ort
-A --- C %% ort color:Rood
+classDef rect fill:#1e3a8a,stroke:#3b82f6,stroke-width:2px,color:#fff;
+classDef rhombus fill:#854d0e,stroke:#eab308,stroke-width:2px,color:#fff;
+classDef stadium fill:#7f1d1d,stroke:#ef4444,stroke-width:2px,color:#fff;
+
+A(["Start"]) ::: stadium
+B["Process data"] ::: rect
+C{"Approved?"} ::: rhombus
 ```
 
-Free lines can also use color and style tags:
+### Orthogonal Routing (`%% ort`) & Free Lines
+* **Orthogonal:** Right-angle connectors with automatic obstacle avoidance and bridges at line intersections.
+* **Free Lines & Tags:** Use `%%*` for free-form lines, `%% straight` for straight non-orthogonal lines, `%% loop` for feedback loops, and `%% color:<Color>` to customize edge colors:
 
 ```mermaid
-A --> B %%*
-C -.-> D %%* color:Blue
+A --> B
+A -.-> C %%* color:Red
+C --> A %% loop
 ```
 
-### Notes and Node Variables
-
-Notes can be placed and moved directly on the canvas:
-
-```mermaid
-%% note: N1 | x:150.0 | y:200.0 | This is a loose canvas note
-```
-
-Node variables can be attached as comments:
+### Note Labeling & Variables
+Floating canvas notes and block-specific variables are stored as structured Mermaid comments:
 
 ```mermaid
+%% note: NOTE_1 | x:150.0 | y:200.0 | This is a floating note on the canvas
 %% node_var: A | status: Active, priority: High
 ```
 
-For repeated frontmatter variables, use keys beginning with `MV_`:
-
-```yaml
 ---
-MV_status: Active
-MV_owner: Michael
+
+## 6. Settings & Multilingual Support (`i18n`)
+
+* **Global Settings (`settings.json`):** Preferences such as UI language (`language`), appearance mode (`Dark`/`Light`), corner radius, free-line settings, visibility toggles, and the active Vault path are saved in `settings.json` inside your Vault folder.
+* **File-Specific Settings (YAML Frontmatter):** Properties such as `block_width`, `center_parents`, `sort_whish`, `ortho_lines`, `canvas_bg`, `edge_color`, and `MV_` variables are stored per `.md` file.
+* **Adding Custom Languages:** Drop a new `.json` file into the `locales/` directory (following the existing templates in `locales/`) to make additional languages immediately available in the language switcher.
+
 ---
-```
 
-## Settings
-
-### Vault
-
-Flowcharts are stored as Markdown files inside the active vault folder.
-
-### Themes
-
-Choose a theme from the sidebar. Themes control:
-
-- Canvas background
-- Node colors
-- Edge color
-- Subgraph appearance
-- Font family
-- Image filters
-
-### Flow Direction
-
-Available directions:
-
-- `TD` / `TB`: Top to bottom
-- `LR`: Left to right
-- `BT`: Bottom to top
-- `RL`: Right to left
-
-### Block Width
-
-The block width is stored as `block_width` in the file's YAML frontmatter.
-
-### Corner Radius
-
-The corner radius controls rounded orthogonal routing corners.
-
-### Free Lines
-
-Free lines support:
-
-- Curve adjustment
-- Dashed, solid, or dotted styles
-- Default, gray, blue, green, orange, or red colors
-
-### Layout
-
-The flowchart layout can center parent blocks and intelligently sort decision branches. A separate simulation layout can also be enabled for a force-directed network view.
-
-## Keyboard Shortcuts
+## 7. Keyboard Shortcuts
 
 | Shortcut | Action |
 | :--- | :--- |
-| `Ctrl + S` | Save and render the flowchart |
-| `Ctrl + N` | Add a new node |
-| `Ctrl + E` | Show or hide the code editor |
+| `Ctrl + S` | Save & re-render flowchart |
+| `Ctrl + N` | Add a new block via the wizard |
+| `Ctrl + E` | Toggle code editor panel |
+| `Ctrl + G` | Switch between Pan Mode and Selection Mode |
 | `Ctrl + Z` | Undo |
-| `Ctrl + Y` | Redo |
-| `Ctrl + Shift + Z` | Redo |
-| `Mouse wheel` | Scroll vertically |
-| `Ctrl + Mouse wheel` | Zoom in or out |
-| `Shift + Mouse wheel` | Scroll horizontally |
+| `Ctrl + Y` / `Ctrl + Shift + Z` | Redo |
+| `Mouse Wheel` | Scroll canvas vertically |
+| `Shift + Mouse Wheel` | Scroll canvas horizontally |
+| `Ctrl + Mouse Wheel` | Zoom in/out at cursor position |
 
-## Exporting and Saving
+---
 
-### Markdown and YAML Frontmatter
+## 8. Exporting & Saving
 
-Flowcharts are saved as `.md` files in the vault. File-specific settings such as `block_width`, `center_parents`, `ortho_lines`, canvas theme, and variables are written to YAML frontmatter.
+* **Automatic Backups (`.bak`):** Saving changes to an existing flowchart automatically creates a `.bak` backup file alongside it.
+* **Standard Mermaid Export:** Strip MagmaFlow-specific metadata and export clean, standard Mermaid syntax for external tools (`exporter.py`).
+* **PostScript Export (`.ps`):** Export the entire canvas to a vector `.ps` file via the Export button in the preview toolbar.
 
-### Mermaid Export
+---
 
-Use **Mermaid export** in the editor toolbar to save a cleaned, standard Mermaid-compatible `.mmd` or `.md` file. Internal MagmaFlow comments and node variables are not included as drawing instructions.
+## 9. Building to `.exe` (PyInstaller)
 
-### PostScript Export
+To package MagmaFlow as a standalone Windows executable (`.exe`) with all images, language packs, and custom fonts bundled inside, use **PyInstaller**.
 
-Use **Export** in the preview toolbar to save the rendered canvas as a `.ps` PostScript file.
+### Step-by-Step Build:
 
-## Building a Windows Executable
+1. Open a command prompt or terminal in the project root directory (where `magmaflow.py` is located).
+2. Run the following command:
 
-Install PyInstaller:
-
-```powershell
-pip install pyinstaller
+```bash
+pyinstaller --noconsole --onefile --icon "images/Magmaflowfavicon.ico" --add-data "images;images" --add-data "locales;locales" --add-data "assets;assets" magmaflow.py
 ```
 
-Build the application from the project directory:
+> **Note:** The `--add-data` flags ensure that the `images`, `locales`, and `assets` directories (including custom fonts and the application icon) are bundled into the temporary runtime directory (`sys._MEIPASS`) of the executable.
 
-```powershell
-pyinstaller --noconsole --onefile --add-data "images;images" --add-data "assets;assets" magmaflow.py
-```
-
-The `--add-data` arguments package the application icons and asset fonts inside the executable.
-
-After the build completes, the executable is available in:
-
-```text
-dist\magmaflow.exe
-```
-
-> PyInstaller's `;` separator is used on Windows. On Linux or macOS, the separator is `:`.
-
-## Project Structure
-
-```text
-magmaflow.py       Application entry point and main controller
-ui.py              CustomTkinter widgets and dialogs
-mermaid_parser.py  Mermaid-subset, frontmatter, node, edge, and subgraph parser
-layout.py          Hierarchical flowchart layout
-router.py          Orthogonal edge routing and collision avoidance
-render.py          Canvas rendering pipeline
-sim_engine.py      Force-directed simulation layout
-blokvormen.py      Node shape drawing and dimensions
-geometry.py        Shape-specific edge ports
-shapes.py          Low-level Tkinter shape helpers
-exporter.py        Standard Mermaid export
-theme.py           Themes and drawing colors
-i18n.py            Runtime translations and language selection
-locales.py         Built-in translation data
-locales/           External JSON language packs
-assets/fonts/      Custom language fonts
-images/            Application icons and interface artwork
-```
-
-## Troubleshooting
-
-- If Tkinter is missing, install the Tkinter package provided by your operating system or Python distribution.
-- If an image node cannot be loaded, verify that the image exists inside the vault's `assets` folder.
-- If a flowchart is not rendered, open the code editor and check for malformed Mermaid nodes or edges.
-- If external locale files are missing, MagmaFlow falls back to the built-in translations.
-"# Magmaflow" 
-"# Magmaflow" 
-"# Magmaflow" 
-"# Magmaflow" 
-"# Magmaflow" 
-"# Magmaflow" 
-"# Magmaflow" 
-"# Magmaflow" 
-"# Magmaflow" 
-"# Magmaflow" 
+The compiled `.exe` will be placed in the `dist/` folder.
