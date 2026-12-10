@@ -435,6 +435,87 @@ class AddEdgeSubDialog(ctk.CTkToplevel):
     def destroy_dialog(self):
         self.destroy()
 
+class DropConnectChoiceDialog(ctk.CTkToplevel):
+    """Keuzedialoog wanneer een gesleepte vorm wordt losgelaten op een blok dat al uitgaande pijlen heeft."""
+
+    def __init__(self, parent, target_node_id: str, target_label: str = ""):
+        super().__init__(parent)
+        self.title(t("dialog.drop_choice.title", default="Verbinding kiezen"))
+        self.resizable(False, False)
+        self.choice = None  # "insert" | "fork" | None
+
+        try:
+            x = self.winfo_pointerx() + 12
+            y = self.winfo_pointery() + 12
+            self.geometry(f"380x195+{x}+{y}")
+        except Exception:
+            self.geometry("380x195")
+
+        display_target = f"{target_node_id}: {target_label}" if target_label else target_node_id
+        lbl_info = ctk.CTkLabel(
+            self,
+            text=t(
+                "dialog.drop_choice.msg",
+                default="Blok [{target}] heeft al een uitgaande verbinding.\nHoe wil je het nieuwe blok koppelen?",
+                target=display_target,
+            ),
+            font=("Arial", 12),
+            wraplength=340,
+            justify="left",
+        )
+        lbl_info.pack(padx=18, pady=(16, 14), anchor="w")
+
+        btn_frame = ctk.CTkFrame(self, fg_color="transparent")
+        btn_frame.pack(fill="x", padx=18, pady=(0, 8))
+
+        btn_insert = ctk.CTkButton(
+            btn_frame,
+            text=t("dialog.drop_choice.insert", default="⇕ Tussenvoegen"),
+            fg_color=BASE_BLUE,
+            hover_color=BLUE_HOVER,
+            text_color=TEXT_ON_BLUE,
+            font=("Arial", 12, "bold"),
+            command=self._choose_insert,
+        )
+        btn_insert.pack(side="left", expand=True, fill="x", padx=(0, 6))
+
+        btn_fork = ctk.CTkButton(
+            btn_frame,
+            text=t("dialog.drop_choice.fork", default="⑂ Vorken (nieuwe tak)"),
+            fg_color=BLUE_DARK,
+            hover_color=BLUE_DARK_HOVER,
+            font=("Arial", 12, "bold"),
+            command=self._choose_fork,
+        )
+        btn_fork.pack(side="left", expand=True, fill="x", padx=(6, 0))
+
+        btn_cancel = ctk.CTkButton(
+            self,
+            text=t("dialog.cancel", default="Annuleren"),
+            fg_color="transparent",
+            border_width=1,
+            height=26,
+            command=self._on_cancel,
+        )
+        btn_cancel.pack(padx=18, pady=(4, 12), anchor="e")
+
+        apply_font_to_tree(self)
+        self.protocol("WM_DELETE_WINDOW", self._on_cancel)
+        self.transient(parent)
+        self.grab_set()
+        self.wait_window()
+
+    def _choose_insert(self):
+        self.choice = "insert"
+        self.destroy()
+
+    def _choose_fork(self):
+        self.choice = "fork"
+        self.destroy()
+
+    def _on_cancel(self):
+        self.choice = None
+        self.destroy()
 
 class CustomEditDialog(ctk.CTkToplevel):
     def __init__(
@@ -781,7 +862,7 @@ class CustomEditDialog(ctk.CTkToplevel):
 
                 is_currently_invisible = arrow_type == "~~~"
                 chk_var = tk.IntVar(value=1 if is_currently_invisible else 0)
-                initial_text = txt_visible if is_currently_invisible else txt_invisible
+                initial_text = txt_invisible if is_currently_invisible else txt_visible
 
             lbl_type = ctk.CTkLabel(
                 self.edges_frame,
@@ -911,7 +992,9 @@ class CustomEditDialog(ctk.CTkToplevel):
             lbl_frame.grid(row=idx, column=5, padx=2, pady=3, sticky="w")
 
             lbl_lbl = ctk.CTkLabel(
-                lbl_frame, text=t("dialog.edit_edge.lbl", default="Label:"), font=("Arial", 12)
+                lbl_frame,
+                text=t("dialog.edit_edge.lbl", default="Label:"),
+                font=("Arial", 12),
             )
             lbl_lbl.pack(side="left", padx=(0, 2))
 
@@ -1510,7 +1593,8 @@ class SidebarFrame(ctk.CTkFrame):
         self.app = app
 
         self.grid_rowconfigure(0, weight=1)
-        self.grid_rowconfigure(1, weight=0)
+        self.grid_rowconfigure(1, weight=0)  # Blokvormen palet
+        self.grid_rowconfigure(2, weight=0)  # Instellingen
         self.grid_columnconfigure(0, weight=1)
 
         top_container = ctk.CTkFrame(self, fg_color="transparent")
@@ -1637,10 +1721,46 @@ class SidebarFrame(ctk.CTkFrame):
         self.file_list_frame = ctk.CTkFrame(self.file_list_scroll, fg_color="transparent")
         self.file_list_frame.pack(fill="x", expand=True, padx=2, pady=2)
 
+        # ======================================================================
+        # INKLAPBAAR MENU: BLOKVORMEN (BOVEN INSTELLINGEN)
+        # ======================================================================
+        self.shapes_outer_frame = ctk.CTkFrame(
+            self, fg_color="#111827", corner_radius=6, border_width=1, border_color="#334155"
+        )
+        self.shapes_outer_frame.grid(row=1, column=0, sticky="ew", padx=5, pady=(5, 0))
+
+        sec_shapes_txt = t("sidebar.sec_shapes", default="BLOKVORMEN")
+        is_shapes_open = getattr(self.app, "shapes_section_open", True)
+        self.shapes_header_btn = ctk.CTkButton(
+            self.shapes_outer_frame,
+            text=f"▼ {sec_shapes_txt}" if is_shapes_open else f"▶ {sec_shapes_txt}",
+            font=("Arial", 12, "bold"),
+            text_color=TEXT_MUTED,
+            fg_color="transparent",
+            hover_color=BLUE_HOVER,
+            border_width=0,
+            anchor="w",
+            command=self.toggle_shapes_section,
+        )
+        self.shapes_header_btn.pack(fill="x", padx=5, pady=4)
+
+        self.shapes_content_frame = ctk.CTkFrame(self.shapes_outer_frame, fg_color="transparent")
+        self.shapes_content_frame.grid_columnconfigure(0, weight=1)
+        self.shapes_content_frame.grid_columnconfigure(1, weight=1)
+
+        self.shape_drag_widgets = []
+        self._populate_shape_palette()
+
+        if is_shapes_open:
+            self.shapes_content_frame.pack(fill="x", padx=4, pady=(0, 6))
+
+        # ======================================================================
+        # INKLAPBAAR MENU: INSTELLINGEN
+        # ======================================================================
         self.settings_outer_frame = ctk.CTkFrame(
             self, fg_color="#111827", corner_radius=6, border_width=1, border_color="#334155"
         )
-        self.settings_outer_frame.grid(row=1, column=0, sticky="ew", padx=5, pady=5)
+        self.settings_outer_frame.grid(row=2, column=0, sticky="ew", padx=5, pady=5)
 
         sec_settings_txt = t("sidebar.sec_settings", default="INSTELLINGEN")
         self.settings_header_btn = ctk.CTkButton(
@@ -1939,6 +2059,13 @@ class SidebarFrame(ctk.CTkFrame):
             "sidebar.tip_refresh_files", default="Bestandenlijst vernieuwen"
         )
 
+        is_shapes_open = getattr(self.app, "shapes_section_open", True)
+        sec_shapes_txt = t("sidebar.sec_shapes", default="BLOKVORMEN")
+        self.shapes_header_btn.configure(
+            text=f"▼ {sec_shapes_txt}" if is_shapes_open else f"▶ {sec_shapes_txt}"
+        )
+        self._populate_shape_palette()
+
         arrow_settings = "▼" if self.app.settings_section_open else "▶"
         sec_settings_txt = t("sidebar.sec_settings", default="INSTELLINGEN")
         self.settings_header_btn.configure(text=f"{arrow_settings} {sec_settings_txt}")
@@ -1985,6 +2112,7 @@ class SidebarFrame(ctk.CTkFrame):
         self.lbl_free_color.configure(
             text=t("sidebar.lbl_free_color", default="Kleur vrije lijnen:")
         )
+        apply_font_to_tree(self)
 
     def toggle_settings_section(self):
         self.app.settings_section_open = not self.app.settings_section_open
@@ -2012,6 +2140,51 @@ class SidebarFrame(ctk.CTkFrame):
         if self.app.current_file:
             content = self.app.textbox.get("1.0", "end-1c")
             self.app.render_mermaid(content)
+
+    def _populate_shape_palette(self):
+        for widget in self.shapes_content_frame.winfo_children():
+            widget.destroy()
+        self.shape_drag_widgets.clear()
+
+        block_options = get_block_type_options()
+        grid_idx = 0
+        for display_label, shape_type in block_options.items():
+            if shape_type == "image":
+                continue
+
+            short_label = display_label.split("(")[0].strip()
+            tile = ctk.CTkButton(
+                self.shapes_content_frame,
+                text=short_label,
+                anchor="w",
+                height=26,
+                font=("Arial", 11),
+                fg_color=BLUE_DARK,
+                hover_color=BLUE_HOVER,
+                text_color=TEXT_ON_BLUE,
+            )
+            r, c = divmod(grid_idx, 2)
+            tile.grid(row=r, column=c, padx=2, pady=2, sticky="ew")
+            grid_idx += 1
+
+            tile.bind(
+                "<ButtonPress-1>",
+                lambda e, st=shape_type, lbl=short_label: self.app.start_shape_drag(e, st, lbl),
+            )
+            tile.bind("<B1-Motion>", self.app.do_shape_drag)
+            tile.bind("<ButtonRelease-1>", self.app.end_shape_drag)
+            self.shape_drag_widgets.append(tile)
+
+    def toggle_shapes_section(self):
+        self.app.shapes_section_open = not getattr(self.app, "shapes_section_open", True)
+        sec_shapes_txt = t("sidebar.sec_shapes", default="BLOKVORMEN")
+        if self.app.shapes_section_open:
+            self.shapes_header_btn.configure(text=f"▼ {sec_shapes_txt}")
+            self.shapes_content_frame.pack(fill="x", padx=4, pady=(0, 6))
+        else:
+            self.shapes_header_btn.configure(text=f"▶ {sec_shapes_txt}")
+            self.shapes_content_frame.pack_forget()
+        self.app.save_settings()
 
 
 class EditorFrame(ctk.CTkFrame):

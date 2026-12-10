@@ -14,6 +14,7 @@ import tkinter as tk
 import tkinter.font as tkfont
 from functools import partial
 from tkinter import filedialog, messagebox
+from typing import Optional
 
 import customtkinter as ctk
 from PIL import Image
@@ -50,6 +51,7 @@ from ui import (
     PreviewFrame,
     StartWindow,
     CustomEditDialog,
+    DropConnectChoiceDialog,
     AddNodeDialog,
     SubgraphEditDialog,
     BASE_BLUE,
@@ -124,7 +126,6 @@ def _install_dialog_icon_patch():
     ctk.CTkToplevel.destroy = patched_destroy
     ctk.CTkToplevel._magmaflow_icon_patched = True
 
-
 _install_dialog_icon_patch()
 ctk.set_appearance_mode("Dark")
 ctk.set_default_color_theme("blue")
@@ -173,6 +174,10 @@ class MiniObsidian(RenderMixin, ctk.CTk):
 
         self.title(t("app.title"))
         self.geometry("1150x750")
+        
+        self.shapes_section_open = True
+        self._dragging_shape_type = None
+        self._drag_ghost_window = None
 
         try:
             import ctypes
@@ -539,6 +544,10 @@ class MiniObsidian(RenderMixin, ctk.CTk):
                 sf.free_container.configure(fg_color=inner_bg, border_color=border_col)
             if hasattr(sf, "settings_header_btn"):
                 sf.settings_header_btn.configure(text_color=header_text, hover_color=hover_bg)
+            if hasattr(sf, "shapes_outer_frame"):
+                sf.shapes_outer_frame.configure(fg_color=ui_bg, border_color=border_col)
+            if hasattr(sf, "shapes_header_btn"):
+                sf.shapes_header_btn.configure(text_color=header_text, hover_color=hover_bg)
 
     def on_global_click(self, event):
         if self.current_file and self.textbox.compare("end-1c", "!=", "1.0"):
@@ -582,6 +591,7 @@ class MiniObsidian(RenderMixin, ctk.CTk):
                 self.free_line_curve = data.get("free_line_curve", 50)
                 self.settings_section_open = data.get("settings_section_open", True)
                 self.free_section_open = data.get("free_section_open", False)
+                self.shapes_section_open = data.get("shapes_section_open", True)
                 appearance = data.get("appearance_mode", "Dark")
                 ctk.set_appearance_mode(appearance)
 
@@ -608,6 +618,7 @@ class MiniObsidian(RenderMixin, ctk.CTk):
             "free_section_open": self.free_section_open,
             "appearance_mode": ctk.get_appearance_mode(),
             "vault_path": getattr(self, "vault_path", ""),
+            "shapes_section_open": getattr(self, "shapes_section_open", True),
         }
         try:
             with open(self.config_path, "w", encoding="utf-8") as f:
@@ -2299,7 +2310,7 @@ class MiniObsidian(RenderMixin, ctk.CTk):
                 "```mermaid\n"
                 "flowchart TD\n"
                 "    %% ==========================\n"
-                "    %% {t('mermaid.section.styles')}\n"
+                f"    %% {t('mermaid.section.styles')}\n"
                 "    %% ==========================\n"
                 "    classDef subgraph fill:#1e293b,stroke:#334155,stroke-width:2px,color:#38bdf8;\n"
                 "    classDef start fill:#14532d,stroke:#4ade80,stroke-width:2px,color:#ffffff;\n"
@@ -2991,6 +3002,356 @@ class MiniObsidian(RenderMixin, ctk.CTk):
         elif getattr(event, "num", None) == 5 or getattr(event, "delta", 0) < 0:
             self.canvas.xview_scroll(1, "units")
         return "break"
+        
+    def _find_nearest_higher_node(self, canvas_x, canvas_y):
+        """
+        Zoekt de dichtstbijzijnde node op het canvas waarvan het middelpunt
+        hoger ligt (kleinere Y-waarde op het scherm) dan `canvas_y`.
+        """
+        best_nid = None
+        best_dist = float("inf")
+        best_center = None
+
+        for nid in getattr(self, "parsed_nodes", {}):
+            bbox = self.canvas.bbox(nid)
+            if not bbox:
+                continue
+            nx = (bbox[0] + bbox[2]) / 2.0
+            ny = (bbox[1] + bbox[3]) / 2.0
+
+            # Alleen nodes die Hoger op het canvas staan dan de drop-locatie
+            if ny < canvas_y:
+                dist = math.hypot(nx - canvas_x, ny - canvas_y)
+                if dist < best_dist:
+                    best_dist = dist
+                    best_nid = nid
+                    best_center = (nx, ny)
+
+        return best_nid, best_center
+
+    def start_shape_drag(self, event, shape_type, display_label):
+        if not self.current_file:
+            return
+        self._dragging_shape_type = shape_type
+        self._dragging_shape_label = display_label
+
+        # Zwevend preview-venstertje tijdens slepen
+        self._drag_ghost_window = tk.Toplevel(self)
+        self._drag_ghost_window.wm_overrideredirect(True)
+        self._drag_ghost_window.attributes("-topmost", True)
+        try:
+            self._drag_ghost_window.attributes("-alpha", 0.85)
+        except Exception:
+            pass
+
+        lbl = tk.Label(
+            self._drag_ghost_window,
+            text=f" {display_label} ",
+            bg="#1e3a8a",
+            fg="#ffffff",
+            font=("Arial", 10, "bold"),
+            relief="solid",
+            borderwidth=1,
+            padx=8,
+            pady=4,
+        )
+        lbl.pack()
+        self._drag_ghost_window.wm_geometry(f"+{event.x_root + 12}+{event.y_root + 12}")
+
+    def do_shape_drag(self, event):
+        if not self._dragging_shape_type:
+            return
+
+        if self._drag_ghost_window:
+            self._drag_ghost_window.wm_geometry(f"+{event.x_root + 12}+{event.y_root + 12}")
+
+        self.canvas.delete("drag_preview_line")
+
+        # Controleer of de cursor zich boven het canvas bevindt
+        cx_root = self.canvas.winfo_rootx()
+        cy_root = self.canvas.winfo_rooty()
+        cw = self.canvas.winfo_width()
+        ch = self.canvas.winfo_height()
+
+        if cx_root <= event.x_root <= cx_root + cw and cy_root <= event.y_root <= cy_root + ch:
+            canvas_x = self.canvas.canvasx(event.x_root - cx_root)
+            canvas_y = self.canvas.canvasy(event.y_root - cy_root)
+
+            parent_id, parent_center = self._find_nearest_higher_node(canvas_x, canvas_y)
+            if parent_id and parent_center:
+                self.canvas.create_line(
+                    parent_center[0],
+                    parent_center[1],
+                    canvas_x,
+                    canvas_y,
+                    fill="#38bdf8",
+                    width=2,
+                    dash=(5, 4),
+                    tags=("drag_preview_line",),
+                )
+
+    def end_shape_drag(self, event):
+        """Rondt het slepen van een blokvorm uit de zijbalk af."""
+        if not getattr(self, "_dragging_shape_type", None):
+            return
+
+        shape_type = self._dragging_shape_type
+        self._dragging_shape_type = None
+
+        # 1. Zwevend ghost-venster en preview-lijn altijd opruimen
+        if getattr(self, "_drag_ghost_window", None):
+            try:
+                self._drag_ghost_window.destroy()
+            except Exception:
+                pass
+            self._drag_ghost_window = None
+
+        self.canvas.delete("drag_preview_line")
+
+        # 2. Controleer of de muis boven het teken-canvas is losgelaten
+        canvas = self.preview_frame.canvas
+        cx_root = canvas.winfo_rootx()
+        cy_root = canvas.winfo_rooty()
+        cw = canvas.winfo_width()
+        ch = canvas.winfo_height()
+
+        if not (cx_root <= event.x_root <= cx_root + cw and cy_root <= event.y_root <= cy_root + ch):
+            return
+
+        canvas_x = canvas.canvasx(event.x_root - cx_root)
+        canvas_y = canvas.canvasy(event.y_root - cy_root)
+
+        # 3. Eerst kijken of het blok direct bovenop een bestaande node is losgelaten;
+        #    zo niet, pak de dichtstbijzijnde hoger gelegen node (zoals in do_shape_drag).
+        target_node_id = self._find_node_at_canvas_pos(canvas_x, canvas_y)
+        if not target_node_id:
+            target_node_id, _ = self._find_nearest_higher_node(canvas_x, canvas_y)
+
+        if not target_node_id:
+            self._create_standalone_node_from_drop(shape_type)
+            return
+
+        content = self.textbox.get("1.0", "end-1c")
+        doc = parse_mermaid_document(content)
+
+        # Zoek bestaande structurele uitgaande verbindingen vanaf target_node_id
+        outgoing_edges = [
+            e for e in doc.edges
+            if e.src == target_node_id and not getattr(e, "is_free", False)
+        ]
+
+        if not outgoing_edges:
+            self._create_forked_node_from_drop(target_node_id, shape_type)
+            return
+
+        # Wel al een uitgaande verbinding -> vraag keuze: Tussenvoegen of Vorken
+        target_label = doc.nodes.get(target_node_id, {}).get("label", "")
+        dlg = DropConnectChoiceDialog(self, target_node_id, target_label)
+
+        if dlg.choice == "insert":
+            self._insert_node_between_from_drop(target_node_id, shape_type, outgoing_edges)
+        elif dlg.choice == "fork":
+            self._create_forked_node_from_drop(target_node_id, shape_type)
+
+    def _find_node_at_canvas_pos(self, canvas_x: float, canvas_y: float) -> Optional[str]:
+        """Geeft de node_id terug onder (canvas_x, canvas_y), of None."""
+        canvas = self.preview_frame.canvas
+        overlapping = canvas.find_overlapping(
+            canvas_x - 4, canvas_y - 4, canvas_x + 4, canvas_y + 4
+        )
+        known_nodes = getattr(self, "parsed_nodes", {})
+        for item_id in reversed(overlapping):
+            for tag in canvas.gettags(item_id):
+                if tag in known_nodes:
+                    return tag
+                if tag.startswith("node_"):
+                    nid = tag[len("node_"):]
+                    if nid in known_nodes:
+                        return nid
+        return None
+
+    def _insert_dropped_node(self, node_type, parent_id):
+        """Voegt het gesleepte blok toe aan de Mermaid-code, verbindt met parent_id en rendert het grid."""
+        self.invalidate_route_cache()
+        self.push_state()
+
+        current_code = self.textbox.get("1.0", "end-1c")
+        nodes, _, _, _ = parse_mermaid(current_code)
+        existing_ids = set(nodes.keys())
+
+        new_id = next_node_id(existing_ids)
+        existing_ids.add(new_id)
+
+        default_label = t("node.default.label", default="Nieuw blok")
+        new_node_defs = [
+            self._format_node_definition(new_id, node_type, default_label, class_name=node_type)
+        ]
+        new_edge_defs = []
+
+        if parent_id:
+            new_edge_defs.append(f"    {parent_id} --> {new_id}")
+
+        # Bij een beslissingsruit (rhombus) ook direct standaard JA/NEE-takken aanmaken
+        if node_type == "rhombus":
+            ja_id = next_node_id(existing_ids)
+            existing_ids.add(ja_id)
+            nee_id = next_node_id(existing_ids)
+            new_node_defs.extend([
+                self._format_node_definition(ja_id, "rect", t("node.default.yes_action"), class_name="rect"),
+                self._format_node_definition(nee_id, "rect", t("node.default.no_action"), class_name="rect"),
+            ])
+            new_edge_defs.append(f"    {new_id} -->|{t('edge.default.yes')}| {ja_id}")
+            new_edge_defs.append(f"    {new_id} -->|{t('edge.default.no')}| {nee_id}")
+
+        lines = current_code.splitlines()
+        insertion_lines = [f"    {nd}" for nd in new_node_defs] + new_edge_defs
+
+        if "```" in current_code:
+            for i in range(len(lines) - 1, -1, -1):
+                if lines[i].strip().startswith("```"):
+                    lines[i:i] = insertion_lines
+                    break
+        else:
+            lines.extend(insertion_lines)
+
+        updated_code = "\n".join(lines)
+        self.textbox.delete("1.0", "end")
+        self.textbox.insert("1.0", updated_code)
+
+        # Herformatteer en render direct zodat het blok zich netjes in het layout-grid settelt
+        self.clean_and_format_code()
+        
+    def _format_new_node_declaration(self, new_id: str, shape_type: str, label: str) -> str:
+        """Genereert de juiste Mermaid-syntaxis voor het nieuwe blok op basis van vormtype."""
+        safe_label = label.replace('"', "'")
+        shape_templates = {
+            "rect": f'{new_id}["{safe_label}"]',
+            "round": f'{new_id}("{safe_label}")',
+            "stadium": f'{new_id}(["{safe_label}"])',
+            "subroutine": f'{new_id}[["{safe_label}"]]',
+            "database": f'{new_id}[("{safe_label}")]',
+            "circle": f'{new_id}(("{safe_label}"))',
+            "rhombus": f'{new_id}{{"{safe_label}"}}',
+            "hexagon": f'{new_id}{{{{"{safe_label}"}}}}',
+            "parallelogram": f'{new_id}[/"{safe_label}"/]',
+            "trapezoid": f'{new_id}[\\"{safe_label}"\\]',
+            "flag": f'{new_id}>"{safe_label}"]',
+        }
+        decl = shape_templates.get(shape_type, f'{new_id}["{safe_label}"]')
+        return f"{decl} ::: {shape_type}"
+
+    def _create_standalone_node_from_drop(self, shape_type: str):
+        """Voegt een los nieuw blok toe zonder ouderverbinding."""
+        self.push_state()
+        content = self.textbox.get("1.0", "end-1c")
+        doc = parse_mermaid_document(content)
+        new_id = next_node_id(set(doc.nodes.keys()))
+        default_lbl = t("node.default.label", default="Nieuw blok")
+        node_line = f"    {self._format_new_node_declaration(new_id, shape_type, default_lbl)}"
+
+        new_content = self._append_mermaid_lines(content, [node_line])
+        self.textbox.delete("1.0", "end")
+        self.textbox.insert("1.0", new_content)
+        self.save_and_render()
+
+    def _create_forked_node_from_drop(self, parent_id: str, shape_type: str):
+        """
+        VORKEN: Voegt een nieuw blok toe als extra uitgaande tak vanaf parent_id.
+        Bestaande uitgaande verbindingen van parent_id blijven ongewijzigd.
+        """
+        self.push_state()
+        content = self.textbox.get("1.0", "end-1c")
+        doc = parse_mermaid_document(content)
+        existing_ids = set(doc.nodes.keys())
+
+        new_id = next_node_id(existing_ids)
+        existing_ids.add(new_id)
+        default_lbl = t("node.default.label", default="Nieuw blok")
+
+        lines_to_add = [
+            f"    {self._format_new_node_declaration(new_id, shape_type, default_lbl)}",
+            f"    {parent_id} --> {new_id}",
+        ]
+
+        # Als het nieuwe blok een ruit (beslissing) is, direct JA/NEE-takken aanmaken
+        if shape_type == "rhombus":
+            ja_id = next_node_id(existing_ids)
+            existing_ids.add(ja_id)
+            nee_id = next_node_id(existing_ids)
+            yes_lbl = t("edge.default.yes", default="JA")
+            no_lbl = t("edge.default.no", default="NEE")
+            lines_to_add.extend([
+                f'    {ja_id}["{yes_lbl}"] ::: rect',
+                f'    {nee_id}["{no_lbl}"] ::: rect',
+                f"    {new_id} -->|{yes_lbl}| {ja_id}",
+                f"    {new_id} -->|{no_lbl}| {nee_id}",
+            ])
+
+        new_content = self._append_mermaid_lines(content, lines_to_add)
+        self.textbox.delete("1.0", "end")
+        self.textbox.insert("1.0", new_content)
+        self.save_and_render()
+
+    def _insert_node_between_from_drop(self, parent_id: str, shape_type: str, outgoing_edges: list):
+        """
+        TUSSENVOEGEN: Plaatst het nieuwe blok tussen parent_id en de bestaande doelblok(ken).
+        - parent_id --> new_id
+        - new_id --> oorspronkelijke doelblok(ken) (met behoud van labels/pijltype)
+        """
+        self.push_state()
+        content = self.textbox.get("1.0", "end-1c")
+        doc = parse_mermaid_document(content)
+        existing_ids = set(doc.nodes.keys())
+
+        new_id = next_node_id(existing_ids)
+        default_lbl = t("node.default.label", default="Nieuw blok")
+
+        # Verwijder de oude directe verbindingen vanuit parent_id uit de code
+        updated_lines = []
+        edge_pattern = re.compile(
+            rf"^\s*{re.escape(parent_id)}\s*(?:-->|==>|-\.->|---|~~~)(?:\|[^|]*\|)?\s*([A-Za-z0-9_]+)"
+        )
+        replaced_dsts = {e.dst for e in outgoing_edges}
+
+        for line in content.splitlines():
+            m = edge_pattern.match(line)
+            if m and m.group(1) in replaced_dsts and "%%*" not in line and "%% *" not in line:
+                continue
+            updated_lines.append(line)
+
+        base_content = "\n".join(updated_lines)
+
+        # Bouw de nieuwe node-declaratie en de vervangende verbindingen
+        lines_to_add = [
+            f"    {self._format_new_node_declaration(new_id, shape_type, default_lbl)}",
+            f"    {parent_id} --> {new_id}",
+        ]
+
+        for old_edge in outgoing_edges:
+            arrow = getattr(old_edge, "arrow_type", "-->") or "-->"
+            lbl = (old_edge.label or "").strip()
+            extra = (getattr(old_edge, "comment", "") or "").strip()
+            suffix = f" {extra}" if extra else ""
+            if lbl:
+                lines_to_add.append(f"    {new_id} {arrow}|{lbl}| {old_edge.dst}{suffix}")
+            else:
+                lines_to_add.append(f"    {new_id} {arrow} {old_edge.dst}{suffix}")
+
+        new_content = self._append_mermaid_lines(base_content, lines_to_add)
+        self.textbox.delete("1.0", "end")
+        self.textbox.insert("1.0", new_content)
+        self.save_and_render()
+
+    def _append_mermaid_lines(self, content: str, new_lines: list) -> str:
+        """Voegt nieuwe regels netjes toe vóór een eventueel sluitend ``` codeblok."""
+        lines = content.splitlines()
+        insert_idx = len(lines)
+        for i in range(len(lines) - 1, -1, -1):
+            if lines[i].strip() == "```":
+                insert_idx = i
+                break
+        lines[insert_idx:insert_idx] = new_lines
+        return "\n".join(lines)
 
 
 if __name__ == "__main__":
