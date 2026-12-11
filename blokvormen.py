@@ -108,7 +108,7 @@ def _draw_circle(sh):
 
 
 def _draw_parallelogram(sh):
-    skew = int(25 * sh.s)
+    skew = int(10 * sh.s)
     points = [sh.x1 + skew, sh.y1, sh.x2 + skew, sh.y1, sh.x2 - skew, sh.y2, sh.x1 - skew, sh.y2]
     return [sh.polygon(points, HOVER_PARALLELOGRAM), sh.text(True)]
 

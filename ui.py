@@ -12,6 +12,12 @@ from tkinter import filedialog, messagebox
 from typing import Optional
 import customtkinter as ctk
 from PIL import Image
+import textwrap
+
+from blokvormen import draw_node_shape
+from mermaid_parser import next_node_id, parse_mermaid_document
+from shapes import create_round_rectangle, create_capsule  # noqa: F401
+import theme
 
 from i18n import (
     SUPPORTED_LANGUAGES,
@@ -25,8 +31,6 @@ from i18n import (
     translate_color_name,
     translate_free_line_style,
 )
-from mermaid_parser import next_node_id
-from shapes import create_round_rectangle, create_capsule  # noqa: F401
 
 _CUSTOM_LANGUAGE_FONTS = {
     "tlh-piqd": ("Klingon pIqaD HaSta", "Klingon-pIqaD-HaSta.ttf"),
@@ -34,6 +38,99 @@ _CUSTOM_LANGUAGE_FONTS = {
     "sjn": ("Tengwar Annatar", "tngan.ttf"),
 }
 _REGISTERED_FONT_FILES = set()
+
+
+def _parse_mermaid_style_props(style_def):
+    if not style_def:
+        return {}
+    if isinstance(style_def, dict):
+        return {str(k).strip(): str(v).strip() for k, v in style_def.items()}
+    if not isinstance(style_def, str):
+        return {}
+
+    props = {}
+    for part in style_def.split(","):
+        if ":" in part:
+            key, val = part.split(":", 1)
+            props[key.strip()] = val.strip()
+    return props
+
+
+def _resolve_shape_palette_spec(
+    app,
+    mermaid_code: str,
+    shape_type: str,
+    theme_name: Optional[str] = None,
+    tile_w: Optional[int] = None,
+    tile_h: int = 76,
+) -> dict:
+    doc = parse_mermaid_document(mermaid_code) if mermaid_code else None
+    active_theme = (
+        theme_name
+        or getattr(app, "current_theme_name", None)
+        or "Standaard"
+    )
+    theme_cfg = theme.AVAILABLE_THEMES.get(
+        active_theme, theme.AVAILABLE_THEMES.get("Standaard", {})
+    )
+    fallback_node = theme.NODE_COLORS.get(
+        shape_type, {"fill": "#1e3a8a", "stroke": "#3b82f6"}
+    )
+
+    base_props = _parse_mermaid_style_props(theme_cfg.get(shape_type, ""))
+    fill = base_props.get("fill", fallback_node["fill"])
+    stroke = base_props.get("stroke", fallback_node["stroke"])
+    text_col = base_props.get("color", "#ffffff")
+    raw_sw = base_props.get("stroke-width", "1.5")
+
+    class_defs = getattr(doc, "class_defs", {}) if doc else {}
+    if shape_type in class_defs:
+        cd_props = _parse_mermaid_style_props(class_defs[shape_type])
+        fill = cd_props.get("fill", fill)
+        stroke = cd_props.get("stroke", stroke)
+        text_col = cd_props.get("color", text_col)
+        if "stroke-width" in cd_props:
+            raw_sw = cd_props["stroke-width"]
+
+    sw_match = re.search(r"([0-9]+(?:\.[0-9]+)?)", str(raw_sw))
+    stroke_w = float(sw_match.group(1)) if sw_match else 1.5
+    mini_line_width = max(1.0, min(2.5, stroke_w * 0.85))
+
+    if tile_w is None:
+        tile_w = 88
+
+    label_font_size = 8 if tile_w >= 80 else 7
+
+    # Vorm vrijwel over de gehele breedte van de knop (minus kleine binnenmarge)
+    if shape_type == "circle":
+        diam = min(tile_w - 8, tile_h - 8)
+        shape_w = diam
+        shape_h = diam
+    elif shape_type in ("rhombus"):
+        shape_w = tile_w - 6
+        shape_h = tile_h - 10
+    else:
+        shape_w = tile_w - 26
+        shape_h = tile_h - 42
+
+    canvas_bg = None
+    if doc and getattr(doc, "frontmatter", None):
+        canvas_bg = doc.frontmatter.get("canvas_bg")
+    if not canvas_bg:
+        canvas_bg = theme_cfg.get("canvas_bg", "#111827")
+
+    return {
+        "fill": fill,
+        "stroke": stroke,
+        "text_col": text_col,
+        "line_width": mini_line_width,
+        "tile_w": tile_w,
+        "tile_h": tile_h,
+        "shape_w": shape_w,
+        "shape_h": shape_h,
+        "label_font_size": label_font_size,
+        "canvas_bg": canvas_bg,
+    }
 
 
 def _get_active_custom_font_family() -> Optional[str]:
@@ -435,6 +532,7 @@ class AddEdgeSubDialog(ctk.CTkToplevel):
     def destroy_dialog(self):
         self.destroy()
 
+
 class DropConnectChoiceDialog(ctk.CTkToplevel):
     """Keuzedialoog wanneer een gesleepte vorm wordt losgelaten op een blok dat al uitgaande pijlen heeft."""
 
@@ -516,6 +614,7 @@ class DropConnectChoiceDialog(ctk.CTkToplevel):
     def _on_cancel(self):
         self.choice = None
         self.destroy()
+
 
 class CustomEditDialog(ctk.CTkToplevel):
     def __init__(
@@ -1722,7 +1821,7 @@ class SidebarFrame(ctk.CTkFrame):
         self.file_list_frame.pack(fill="x", expand=True, padx=2, pady=2)
 
         # ======================================================================
-        # INKLAPBAAR MENU: BLOKVORMEN (BOVEN INSTELLINGEN)
+        # INKLAPBAAR MENU: BLOKVORMEN (3 KOLOMMEN, BOVEN INSTELLINGEN)
         # ======================================================================
         self.shapes_outer_frame = ctk.CTkFrame(
             self, fg_color="#111827", corner_radius=6, border_width=1, border_color="#334155"
@@ -1743,16 +1842,17 @@ class SidebarFrame(ctk.CTkFrame):
             command=self.toggle_shapes_section,
         )
         self.shapes_header_btn.pack(fill="x", padx=5, pady=4)
-
+        
         self.shapes_content_frame = ctk.CTkFrame(self.shapes_outer_frame, fg_color="transparent")
-        self.shapes_content_frame.grid_columnconfigure(0, weight=1)
-        self.shapes_content_frame.grid_columnconfigure(1, weight=1)
-
-        self.shape_drag_widgets = []
-        self._populate_shape_palette()
-
         if is_shapes_open:
             self.shapes_content_frame.pack(fill="x", padx=4, pady=(0, 6))
+
+        self.shapes_separator = ctk.CTkFrame(
+            self.shapes_outer_frame,
+            height=2,
+            fg_color=("#334155"),
+        )
+        self.shapes_separator.pack(fill="x", padx=4, pady=0)
 
         # ======================================================================
         # INKLAPBAAR MENU: INSTELLINGEN
@@ -1823,8 +1923,6 @@ class SidebarFrame(ctk.CTkFrame):
             font=("Arial", 11),
         )
         self.lbl_theme.pack(anchor="w", padx=4, pady=(2, 0))
-
-        import theme
 
         self.combo_theme = ctk.CTkOptionMenu(
             self.settings_content_frame,
@@ -2036,6 +2134,179 @@ class SidebarFrame(ctk.CTkFrame):
 
         apply_font_to_tree(self)
 
+    def _configure_shape_grid_columns(self):
+        for col in range(3):
+            self.shapes_content_frame.grid_columnconfigure(col, weight=1, uniform="shape_cols")
+
+    def refresh_shape_palette(
+        self, mermaid_code: Optional[str] = None, theme_name: Optional[str] = None
+    ):
+        """Bouwt het 3-koloms vormpalet opnieuw op vanuit de actuele Mermaid-code en het thema."""
+        self._populate_shape_palette(mermaid_code=mermaid_code, theme_name=theme_name)
+
+    def _populate_shape_palette(
+        self, mermaid_code: Optional[str] = None, theme_name: Optional[str] = None
+    ):
+        if not hasattr(self, "shapes_content_frame"):
+            return
+
+        for widget in self.shapes_content_frame.winfo_children():
+            widget.destroy()
+        if hasattr(self, "shape_drag_widgets"):
+            self.shape_drag_widgets.clear()
+        else:
+            self.shape_drag_widgets = []
+
+        self._configure_shape_grid_columns()
+
+        code = mermaid_code
+        if code is None and hasattr(self.app, "textbox"):
+            try:
+                if self.app.textbox.winfo_exists():
+                    code = self.app.textbox.get("1.0", "end-1c")
+            except Exception:
+                code = ""
+
+        tile_h = 76
+        frame_w = self.shapes_content_frame.winfo_width()
+        computed_tile_w = max(68, (frame_w - 16) // 3) if frame_w > 120 else 88
+
+        block_options = get_block_type_options()
+        grid_idx = 0
+        configured_rows = set()
+
+        for display_label, shape_type in block_options.items():
+            if shape_type == "image":
+                continue
+
+            cleaned = display_label.split("(")[0].strip()
+            parts = cleaned.split(" ", 1)
+            short_label = parts[1].strip() if len(parts) > 1 else cleaned
+
+            spec = _resolve_shape_palette_spec(
+                self.app,
+                code or "",
+                shape_type,
+                theme_name=theme_name,
+                tile_w=computed_tile_w,
+                tile_h=tile_h,
+            )
+            row_idx, col_idx = divmod(grid_idx, 3)
+
+            if row_idx not in configured_rows:
+                self.shapes_content_frame.grid_rowconfigure(
+                    row_idx, weight=0, minsize=tile_h
+                )
+                configured_rows.add(row_idx)
+
+            card_bg = spec["canvas_bg"]
+            hover_bg = adjust_hex_color(
+                card_bg,
+                0.14 if card_bg.lower() in ("#000000", "#09090b", "#111827") else -0.08,
+            )
+            tile_border = get_theme_color(BTN_BORDER_COLOR)
+
+            tile = tk.Canvas(
+                self.shapes_content_frame,
+                width=spec["tile_w"],
+                height=tile_h,
+                bg=card_bg,
+                highlightthickness=0,
+                highlightbackground=tile_border,
+                relief="flat",
+                cursor="hand2",
+            )
+            tile.grid(row=row_idx, column=col_idx, padx=2, pady=2, sticky="nsew")
+            grid_idx += 1
+
+            def _redraw_tile(
+                event=None,
+                c=tile,
+                st=shape_type,
+                lbl=short_label,
+                full_lbl=cleaned,
+                sp=spec,
+            ):
+                w = event.width if (event and event.width > 10) else sp["tile_w"]
+                h = tile_h
+                c.delete("all")
+
+                scale_x = (w / sp["tile_w"]) if sp["tile_w"] else 1.0
+                sw = sp["shape_w"] * scale_x
+                sh = sp["shape_h"]
+
+                if st == "circle":
+                    diam = min(sw, sh, h - 6)
+                    sw, sh = diam, diam
+                else:
+                    sw = min(sw, w - 4)
+                    sh = min(sh, h - 4)
+
+                cx = w / 2.0
+                cy = h / 2.0
+
+                items = draw_node_shape(
+                    canvas=c,
+                    node_type=st,
+                    x=cx,
+                    y=cy,
+                    w=sw,
+                    h=sh,
+                    label_text="",
+                    fill_col=sp["fill"],
+                    stroke_col=sp["stroke"],
+                    text_col=sp["text_col"],
+                    line_width=sp["line_width"],
+                    font_size_nodes=sp["label_font_size"],
+                    font_size_bold=sp["label_font_size"],
+                    s=1.0,
+                )
+                for item_id in items:
+                    try:
+                        c.itemconfigure(item_id, activefill="")
+                    except Exception:
+                        pass
+
+                inner_text_w = (
+                    int(sw * 0.62)
+                    if st in ("rhombus", "circle", "hexagon", "trapezoid", "parallelogram")
+                    else int(sw * 0.86)
+                )
+                txt_font_size = (
+                    max(6, sp["label_font_size"] - 1)
+                    if st in ("rhombus", "circle")
+                    else sp["label_font_size"]
+                )
+
+                txt_id = c.create_text(
+                    cx,
+                    cy,
+                    text=lbl,
+                    fill=sp["text_col"],
+                    font=("Arial", txt_font_size, "bold"),
+                    justify="center",
+                    width=max(28, inner_text_w),
+                )
+
+                for item_id in (*items, txt_id):
+                    c.tag_bind(
+                        item_id,
+                        "<ButtonPress-1>",
+                        lambda e, s_type=st, l=full_lbl: self.app.start_shape_drag(e, s_type, l),
+                    )
+
+            _redraw_tile()
+            tile.bind("<Configure>", _redraw_tile)
+            tile.bind("<Enter>", lambda e, w=tile, bg=hover_bg: w.configure(bg=bg))
+            tile.bind("<Leave>", lambda e, w=tile, bg=card_bg: w.configure(bg=bg))
+            tile.bind(
+                "<ButtonPress-1>",
+                lambda e, st=shape_type, lbl=cleaned: self.app.start_shape_drag(e, st, lbl),
+            )
+            tile.bind("<B1-Motion>", self.app.do_shape_drag)
+            tile.bind("<ButtonRelease-1>", self.app.end_shape_drag)
+            self.shape_drag_widgets.append(tile)
+
     def _on_free_style_selected(self, display_choice: str):
         internal_style = canonical_free_line_style(display_choice)
         self.app.on_free_style_change(internal_style)
@@ -2064,7 +2335,7 @@ class SidebarFrame(ctk.CTkFrame):
         self.shapes_header_btn.configure(
             text=f"▼ {sec_shapes_txt}" if is_shapes_open else f"▶ {sec_shapes_txt}"
         )
-        self._populate_shape_palette()
+        self.refresh_shape_palette()
 
         arrow_settings = "▼" if self.app.settings_section_open else "▶"
         sec_settings_txt = t("sidebar.sec_settings", default="INSTELLINGEN")
@@ -2140,40 +2411,6 @@ class SidebarFrame(ctk.CTkFrame):
         if self.app.current_file:
             content = self.app.textbox.get("1.0", "end-1c")
             self.app.render_mermaid(content)
-
-    def _populate_shape_palette(self):
-        for widget in self.shapes_content_frame.winfo_children():
-            widget.destroy()
-        self.shape_drag_widgets.clear()
-
-        block_options = get_block_type_options()
-        grid_idx = 0
-        for display_label, shape_type in block_options.items():
-            if shape_type == "image":
-                continue
-
-            short_label = display_label.split("(")[0].strip()
-            tile = ctk.CTkButton(
-                self.shapes_content_frame,
-                text=short_label,
-                anchor="w",
-                height=26,
-                font=("Arial", 11),
-                fg_color=BLUE_DARK,
-                hover_color=BLUE_HOVER,
-                text_color=TEXT_ON_BLUE,
-            )
-            r, c = divmod(grid_idx, 2)
-            tile.grid(row=r, column=c, padx=2, pady=2, sticky="ew")
-            grid_idx += 1
-
-            tile.bind(
-                "<ButtonPress-1>",
-                lambda e, st=shape_type, lbl=short_label: self.app.start_shape_drag(e, st, lbl),
-            )
-            tile.bind("<B1-Motion>", self.app.do_shape_drag)
-            tile.bind("<ButtonRelease-1>", self.app.end_shape_drag)
-            self.shape_drag_widgets.append(tile)
 
     def toggle_shapes_section(self):
         self.app.shapes_section_open = not getattr(self.app, "shapes_section_open", True)
@@ -2491,7 +2728,7 @@ class PreviewFrame(ctk.CTkFrame):
             self.sim_scale_frame,
             from_=0.2,
             to=7.0,
-            number_of_steps=68,  # exacte stappen van 0.1 (van 0.2 tot 7.0)
+            number_of_steps=68,
             width=120,
             progress_color=BLUE_LIGHT,
             button_color=BASE_BLUE,

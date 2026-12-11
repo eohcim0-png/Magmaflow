@@ -946,11 +946,25 @@ class MiniObsidian(RenderMixin, ctk.CTk):
             border_col = "#cbd5e1"
 
         if hasattr(self, "sidebar_frame"):
+            if hasattr(self.sidebar_frame, "shapes_outer_frame"):
+                self.sidebar_frame.shapes_outer_frame.configure(
+                    fg_color=ui_bg, border_color=border_col
+                )
+            if hasattr(self.sidebar_frame, "shapes_separator"):
+                self.sidebar_frame.shapes_separator.configure(fg_color=border_col)
+            if hasattr(self.sidebar_frame, "shapes_header_btn"):
+                self.sidebar_frame.shapes_header_btn.configure(
+                    text_color=TEXT_MUTED, hover_color=BLUE_HOVER
+                )
             if hasattr(self.sidebar_frame, "settings_outer_frame"):
-                self.sidebar_frame.settings_outer_frame.configure(fg_color=ui_bg, border_color=border_col)
+                self.sidebar_frame.settings_outer_frame.configure(
+                    fg_color=ui_bg, border_color=border_col
+                )
             if hasattr(self.sidebar_frame, "free_container"):
-                self.sidebar_frame.free_container.configure(fg_color=inner_bg, border_color=border_col)
-
+                self.sidebar_frame.free_container.configure(
+                    fg_color=inner_bg, border_color=border_col
+                )
+                
         if hasattr(self, "preview_frame"):
             if hasattr(self.preview_frame, "btn_theme_toggle"):
                 icon = "☀" if new_mode == "Dark" else "🌙"
@@ -979,7 +993,10 @@ class MiniObsidian(RenderMixin, ctk.CTk):
 
         canvas_bg = theme_data.get("canvas_bg", "#111827")
         edge_color = theme_data.get("edge_color", "#38bdf8")
-        theme_classes = {k: v for k, v in theme_data.items() if k not in ["canvas_bg", "edge_color"]}
+        theme_classes = {
+            k: v for k, v in theme_data.items()
+            if k not in ("canvas_bg", "edge_color", "font_family", "image_filter")
+        }
 
         content = self.textbox.get("1.0", "end-1c")
         frontmatter, mermaid_body = parse_frontmatter(content)
@@ -988,22 +1005,36 @@ class MiniObsidian(RenderMixin, ctk.CTk):
         frontmatter["edge_color"] = edge_color
 
         new_classdefs = "\n".join([f"    classDef {k} {v};" for k, v in theme_classes.items()])
-        mermaid_body = re.sub(r'^\s*classDef\s+.*$', '', mermaid_body, flags=re.MULTILINE)
+        mermaid_body = re.sub(r'^\s*(?:%%\s*)?classDef\s+.*$', '', mermaid_body, flags=re.MULTILINE)
 
         flowchart_match = re.search(r'(flowchart\s+(?:TD|TB|LR|BT|RL))', mermaid_body, re.IGNORECASE)
         if flowchart_match:
             fc_str = flowchart_match.group(1)
             replacement = f"{fc_str}\n    %% {t('mermaid.section.styles')}\n{new_classdefs}"
-            mermaid_body = re.sub(r'flowchart\s+(?:TD|TB|LR|BT|RL)', replacement, mermaid_body, count=1, flags=re.IGNORECASE)
+            mermaid_body = re.sub(
+                r'flowchart\s+(?:TD|TB|LR|BT|RL)',
+                replacement,
+                mermaid_body,
+                count=1,
+                flags=re.IGNORECASE,
+            )
 
         mermaid_body = re.sub(r'\n\s*\n\s*\n', '\n\n', mermaid_body)
         new_content = build_frontmatter(frontmatter, mermaid_body)
 
+        if hasattr(self, "sidebar_frame") and hasattr(self.sidebar_frame, "refresh_shape_palette"):
+            self.sidebar_frame.refresh_shape_palette(
+                mermaid_code=new_content,
+                theme_name=self.current_theme_name,
+            )
+
         self.textbox.delete("1.0", "end")
         self.textbox.insert("1.0", new_content)
+
         if self.current_file:
             self.clean_and_format_code()
         else:
+            self.push_state()
             self.highlight_code(content=new_content)
 
     def export_to_standard_mermaid(self):
@@ -2415,6 +2446,15 @@ class MiniObsidian(RenderMixin, ctk.CTk):
 
         if hasattr(self, "sidebar_frame") and hasattr(self.sidebar_frame, "combo_theme"):
             self.sidebar_frame.combo_theme.set(matched_theme)
+            
+        if hasattr(self, "sidebar_frame") and hasattr(self.sidebar_frame, "refresh_shape_palette"):
+            self.sidebar_frame.refresh_shape_palette(
+                mermaid_code=content,
+                theme_name=self.current_theme_name,
+            )
+
+        if hasattr(self, "update_sidebar_theme"):
+            self.update_sidebar_theme()
 
         self.is_internal_update = True
 
@@ -3029,9 +3069,29 @@ class MiniObsidian(RenderMixin, ctk.CTk):
 
         return best_nid, best_center
 
+    def _cleanup_shape_drag(self):
+        """Ruimt het zwevende sleep-label en de voorbeeldfijn altijd netjes op."""
+        self._dragging_shape_type = None
+        self._dragging_shape_label = None
+        if getattr(self, "_drag_ghost_window", None):
+            try:
+                self._drag_ghost_window.destroy()
+            except Exception:
+                pass
+            self._drag_ghost_window = None
+        if hasattr(self, "canvas"):
+            try:
+                self.canvas.delete("drag_preview_line")
+            except Exception:
+                pass
+
     def start_shape_drag(self, event, shape_type, display_label):
         if not self.current_file:
             return
+
+        # Eerst eventuele achtergebleven ghost-vensters van een vorige (dubbel)klik opruimen
+        self._cleanup_shape_drag()
+
         self._dragging_shape_type = shape_type
         self._dragging_shape_label = display_label
 
@@ -3093,9 +3153,11 @@ class MiniObsidian(RenderMixin, ctk.CTk):
     def end_shape_drag(self, event):
         """Rondt het slepen van een blokvorm uit de zijbalk af."""
         if not getattr(self, "_dragging_shape_type", None):
+            self._cleanup_shape_drag()
             return
 
         shape_type = self._dragging_shape_type
+        self._cleanup_shape_drag()
         self._dragging_shape_type = None
 
         # 1. Zwevend ghost-venster en preview-lijn altijd opruimen
