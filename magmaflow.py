@@ -127,8 +127,6 @@ def _install_dialog_icon_patch():
     ctk.CTkToplevel._magmaflow_icon_patched = True
 
 _install_dialog_icon_patch()
-ctk.set_appearance_mode("Dark")
-ctk.set_default_color_theme("blue")
 
 
 # ==============================================================================
@@ -169,8 +167,8 @@ class MiniObsidian(RenderMixin, ctk.CTk):
         self.edge_cache = {}
         self._route_batch_cache = {}
 
-        self.load_settings()
         self.flow_direction = t("direction.td")
+        self.load_settings()
 
         self.title(t("app.title"))
         self.geometry("1150x750")
@@ -732,8 +730,8 @@ class MiniObsidian(RenderMixin, ctk.CTk):
             self.node_scale = 1.0
             if hasattr(self.preview_frame, "slider_sim_scale"):
                 self.preview_frame.slider_sim_scale.set(1.0)
-            if hasattr(self.preview_frame, "lbl_slider_val"):
-                self.preview_frame.lbl_slider_val.configure(text="1.0x")
+                if hasattr(self.preview_frame, "lbl_slider_val"):
+                    self.preview_frame.lbl_slider_val.configure(text="1.0x")
 
             if self.current_file:
                 self.fit_flowchart_to_screen()
@@ -745,7 +743,7 @@ class MiniObsidian(RenderMixin, ctk.CTk):
 	        # --- FIX ISSUE #6: Schaal node_scale op basis van het aantal nodes ---
 	        # Kleine flowcharts (<= 4 nodes) starten op 0.85x - 1.0x zodat ze niet te groot ogen;
 	        # grotere netwerken schalen mee tot maximaal 2.0x.
-            auto_node_scale = round(min(.75, max(0.85, math.sqrt(node_count / 6.0))), 2)
+            auto_node_scale = round(min(2.0, max(0.85, math.sqrt(node_count / 6.0))), 2)
             self.node_scale = auto_node_scale
 	
             if hasattr(self.preview_frame, "slider_sim_scale"):
@@ -2941,6 +2939,10 @@ class MiniObsidian(RenderMixin, ctk.CTk):
         self.highlight_code(content=updated_code)
 
     def on_canvas_press(self, event):
+        if getattr(self, "_shape_click_armed", False) and getattr(self, "_dragging_shape_type", None):
+            shape_type = self._dragging_shape_type
+            self._finalize_shape_placement(event.x_root, event.y_root, shape_type)
+            return "break"
         if self.mouse_mode == "pan":
             clicked_items = self.canvas.find_withtag("current")
             if any("note" in self.canvas.gettags(item) for item in clicked_items):
@@ -3069,10 +3071,36 @@ class MiniObsidian(RenderMixin, ctk.CTk):
 
         return best_nid, best_center
 
+    def _bind_shape_place_motion(self):
+        """Borgt dat verplaatsen zonder ingedrukte muisknop ook het zwevende blok en de pijllijn bijwerkt."""
+        if not getattr(self, "_motion_place_bound_id", None):
+            self._motion_place_bound_id = self.bind_all("<Motion>", self.do_shape_drag, add="+")
+        if not getattr(self, "_esc_place_bound_id", None):
+            self._esc_place_bound_id = self.bind_all("<Escape>", lambda e: self._cleanup_shape_drag(), add="+")
+
+    def _unbind_shape_place_motion(self):
+        if getattr(self, "_motion_place_bound_id", None):
+            try:
+                self.unbind_all("<Motion>")
+                # Herstel eventuele eerdere algemene <Motion>-bindingen via re-bind indien nodig
+            except Exception:
+                pass
+            self._motion_place_bound_id = None
+        if getattr(self, "_esc_place_bound_id", None):
+            try:
+                self.unbind_all("<Escape>")
+            except Exception:
+                pass
+            self._esc_place_bound_id = None
+
     def _cleanup_shape_drag(self):
-        """Ruimt het zwevende sleep-label en de voorbeeldfijn altijd netjes op."""
+        """Ruimt het zwevende sleep-label, de voorbeeldfijn en de klik-plaatsingsstatus netjes op."""
         self._dragging_shape_type = None
         self._dragging_shape_label = None
+        self._shape_click_armed = False
+        self._shape_drag_start_pos = None
+        self._unbind_shape_place_motion()
+
         if getattr(self, "_drag_ghost_window", None):
             try:
                 self._drag_ghost_window.destroy()
@@ -3089,13 +3117,19 @@ class MiniObsidian(RenderMixin, ctk.CTk):
         if not self.current_file:
             return
 
-        # Eerst eventuele achtergebleven ghost-vensters van een vorige (dubbel)klik opruimen
+        # Als we al in klik-plaatsmodus zaten en opnieuw op een blokvorm klikken: wissel of annuleer netjes
+        if getattr(self, "_shape_click_armed", False) and getattr(self, "_dragging_shape_type", None) == shape_type:
+            self._cleanup_shape_drag()
+            return
+
         self._cleanup_shape_drag()
 
         self._dragging_shape_type = shape_type
         self._dragging_shape_label = display_label
+        self._shape_click_armed = False
+        self._shape_drag_start_pos = (event.x_root, event.y_root)
 
-        # Zwevend preview-venstertje tijdens slepen
+        # Zwevend preview-venstertje tijdens slepen of verplaatsen
         self._drag_ghost_window = tk.Toplevel(self)
         self._drag_ghost_window.wm_overrideredirect(True)
         self._drag_ghost_window.attributes("-topmost", True)
@@ -3151,40 +3185,45 @@ class MiniObsidian(RenderMixin, ctk.CTk):
                 )
 
     def end_shape_drag(self, event):
-        """Rondt het slepen van een blokvorm uit de zijbalk af."""
-        if not getattr(self, "_dragging_shape_type", None):
+        """Rondt een sleep af óf schakelt bij een korte klik over naar klik-verplaats-klik."""
+        shape_type = getattr(self, "_dragging_shape_type", None)
+        if not shape_type:
             self._cleanup_shape_drag()
             return
 
-        shape_type = self._dragging_shape_type
+        start_pos = getattr(self, "_shape_drag_start_pos", None)
+        moved_dist = math.hypot(event.x_root - start_pos[0], event.y_root - start_pos[1]) if start_pos else 999
+
+        # Korte klik (< 6 px verplaatst): laat blok 'zweven' tot de volgende klik op het canvas
+        if not getattr(self, "_shape_click_armed", False) and moved_dist < 6:
+            self._shape_click_armed = True
+            self._bind_shape_place_motion()
+            if hasattr(self, "status_label"):
+                self._last_motion_text = None
+                self.status_label.configure(
+                    text="Klik op het canvas om het blok te plaatsen (Esc = annuleren)",
+                    text_color="#38bdf8",
+                )
+            return
+
+        self._finalize_shape_placement(event.x_root, event.y_root, shape_type)
+
+    def _finalize_shape_placement(self, x_root, y_root, shape_type):
+        """Plaatst `shape_type` op de schermcoördinaten (`x_root`, `y_root`) en ruimt de sleep-UI op."""
         self._cleanup_shape_drag()
-        self._dragging_shape_type = None
 
-        # 1. Zwevend ghost-venster en preview-lijn altijd opruimen
-        if getattr(self, "_drag_ghost_window", None):
-            try:
-                self._drag_ghost_window.destroy()
-            except Exception:
-                pass
-            self._drag_ghost_window = None
-
-        self.canvas.delete("drag_preview_line")
-
-        # 2. Controleer of de muis boven het teken-canvas is losgelaten
         canvas = self.preview_frame.canvas
         cx_root = canvas.winfo_rootx()
         cy_root = canvas.winfo_rooty()
         cw = canvas.winfo_width()
         ch = canvas.winfo_height()
 
-        if not (cx_root <= event.x_root <= cx_root + cw and cy_root <= event.y_root <= cy_root + ch):
+        if not (cx_root <= x_root <= cx_root + cw and cy_root <= y_root <= cy_root + ch):
             return
 
-        canvas_x = canvas.canvasx(event.x_root - cx_root)
-        canvas_y = canvas.canvasy(event.y_root - cy_root)
+        canvas_x = canvas.canvasx(x_root - cx_root)
+        canvas_y = canvas.canvasy(y_root - cy_root)
 
-        # 3. Eerst kijken of het blok direct bovenop een bestaande node is losgelaten;
-        #    zo niet, pak de dichtstbijzijnde hoger gelegen node (zoals in do_shape_drag).
         target_node_id = self._find_node_at_canvas_pos(canvas_x, canvas_y)
         if not target_node_id:
             target_node_id, _ = self._find_nearest_higher_node(canvas_x, canvas_y)
@@ -3196,7 +3235,6 @@ class MiniObsidian(RenderMixin, ctk.CTk):
         content = self.textbox.get("1.0", "end-1c")
         doc = parse_mermaid_document(content)
 
-        # Zoek bestaande structurele uitgaande verbindingen vanaf target_node_id
         outgoing_edges = [
             e for e in doc.edges
             if e.src == target_node_id and not getattr(e, "is_free", False)
@@ -3206,7 +3244,6 @@ class MiniObsidian(RenderMixin, ctk.CTk):
             self._create_forked_node_from_drop(target_node_id, shape_type)
             return
 
-        # Wel al een uitgaande verbinding -> vraag keuze: Tussenvoegen of Vorken
         target_label = doc.nodes.get(target_node_id, {}).get("label", "")
         dlg = DropConnectChoiceDialog(self, target_node_id, target_label)
 

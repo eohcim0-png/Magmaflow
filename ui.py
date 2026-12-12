@@ -56,6 +56,34 @@ def _parse_mermaid_style_props(style_def):
     return props
 
 
+def _mute_hex_50(hex_color: str, factor: float = 0.5, target: str = "#808080") -> str:
+    """Mengt een hex-kleur 50% richting neutraal grijs voor een rustiger, fletser palet."""
+    if not isinstance(hex_color, str) or not hex_color.startswith("#"):
+        return hex_color
+    h = hex_color.lstrip("#")
+    if len(h) == 3:
+        h = "".join(c * 2 for c in h)
+    if len(h) != 6:
+        return hex_color
+    t = target.lstrip("#")
+    r1, g1, b1 = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+    r2, g2, b2 = int(t[0:2], 16), int(t[2:4], 16), int(t[4:6], 16)
+    r = round(r1 + (r2 - r1) * factor)
+    g = round(g1 + (g2 - g1) * factor)
+    b = round(b1 + (b2 - b1) * factor)
+    return f"#{r:02x}{g:02x}{b:02x}"
+
+
+def _set_tile_fill(canvas_widget, shape_items, fill_color: str):
+    canvas_widget._current_fill = fill_color
+    for item_id in shape_items:
+        try:
+            if canvas_widget.type(item_id) != "text":
+                canvas_widget.itemconfigure(item_id, fill=fill_color)
+        except tk.TclError:
+            pass
+
+
 def _resolve_shape_palette_spec(
     app,
     mermaid_code: str,
@@ -92,6 +120,11 @@ def _resolve_shape_palette_spec(
         if "stroke-width" in cd_props:
             raw_sw = cd_props["stroke-width"]
 
+    raw_fill = fill
+    # Maak alleen de vul- en randkleur van de blokvorm-knoppen 50% fletser
+    fill = _mute_hex_50(fill, factor=0.75)
+    stroke = _mute_hex_50(stroke, factor=0.5)
+
     sw_match = re.search(r"([0-9]+(?:\.[0-9]+)?)", str(raw_sw))
     stroke_w = float(sw_match.group(1)) if sw_match else 1.5
     mini_line_width = max(1.0, min(2.5, stroke_w * 0.85))
@@ -121,6 +154,7 @@ def _resolve_shape_palette_spec(
 
     return {
         "fill": fill,
+        "raw_fill": raw_fill,
         "stroke": stroke,
         "text_col": text_col,
         "line_width": mini_line_width,
@@ -1842,7 +1876,7 @@ class SidebarFrame(ctk.CTkFrame):
             command=self.toggle_shapes_section,
         )
         self.shapes_header_btn.pack(fill="x", padx=5, pady=4)
-        
+
         self.shapes_content_frame = ctk.CTkFrame(self.shapes_outer_frame, fg_color="transparent")
         if is_shapes_open:
             self.shapes_content_frame.pack(fill="x", padx=4, pady=(0, 6))
@@ -2200,10 +2234,8 @@ class SidebarFrame(ctk.CTkFrame):
                 configured_rows.add(row_idx)
 
             card_bg = spec["canvas_bg"]
-            hover_bg = adjust_hex_color(
-                card_bg,
-                0.14 if card_bg.lower() in ("#000000", "#09090b", "#111827") else -0.08,
-            )
+            hover_bg = card_bg
+            
             tile_border = get_theme_color(BTN_BORDER_COLOR)
 
             tile = tk.Canvas(
@@ -2218,6 +2250,14 @@ class SidebarFrame(ctk.CTkFrame):
             )
             tile.grid(row=row_idx, column=col_idx, padx=2, pady=2, sticky="nsew")
             grid_idx += 1
+
+            raw_fill = spec.get("raw_fill", spec["fill"])
+            normal_fill = _mute_hex_50(raw_fill, factor=0.75)
+            hover_fill = _mute_hex_50(raw_fill, factor=0.0)
+            tile._normal_fill = normal_fill
+            tile._hover_fill = hover_fill
+            tile._current_fill = normal_fill
+            tile._shape_items = ()
 
             def _redraw_tile(
                 event=None,
@@ -2244,6 +2284,7 @@ class SidebarFrame(ctk.CTkFrame):
 
                 cx = w / 2.0
                 cy = h / 2.0
+                active_fill = getattr(c, "_current_fill", sp["fill"])
 
                 items = draw_node_shape(
                     canvas=c,
@@ -2253,7 +2294,7 @@ class SidebarFrame(ctk.CTkFrame):
                     w=sw,
                     h=sh,
                     label_text="",
-                    fill_col=sp["fill"],
+                    fill_col=active_fill,
                     stroke_col=sp["stroke"],
                     text_col=sp["text_col"],
                     line_width=sp["line_width"],
@@ -2261,6 +2302,7 @@ class SidebarFrame(ctk.CTkFrame):
                     font_size_bold=sp["label_font_size"],
                     s=1.0,
                 )
+                c._shape_items = items
                 for item_id in items:
                     try:
                         c.itemconfigure(item_id, activefill="")
@@ -2295,10 +2337,18 @@ class SidebarFrame(ctk.CTkFrame):
                         lambda e, s_type=st, l=full_lbl: self.app.start_shape_drag(e, s_type, l),
                     )
 
+            def _on_tile_enter(event, w=tile, bg=hover_bg):
+                w.configure(bg=bg)
+                _set_tile_fill(w, getattr(w, "_shape_items", ()), w._hover_fill)
+
+            def _on_tile_leave(event, w=tile, bg=card_bg):
+                w.configure(bg=bg)
+                _set_tile_fill(w, getattr(w, "_shape_items", ()), w._normal_fill)
+
             _redraw_tile()
             tile.bind("<Configure>", _redraw_tile)
-            tile.bind("<Enter>", lambda e, w=tile, bg=hover_bg: w.configure(bg=bg))
-            tile.bind("<Leave>", lambda e, w=tile, bg=card_bg: w.configure(bg=bg))
+            tile.bind("<Enter>", _on_tile_enter)
+            tile.bind("<Leave>", _on_tile_leave)
             tile.bind(
                 "<ButtonPress-1>",
                 lambda e, st=shape_type, lbl=cleaned: self.app.start_shape_drag(e, st, lbl),
