@@ -242,7 +242,15 @@ class MiniObsidian(RenderMixin, ctk.CTk):
         self.bind("<Control-e>", lambda event: self.toggle_code_window())
         self.bind("<Control-g>", self.toggle_sleep_select_mode)
         self.bind("<Control-G>", self.toggle_sleep_select_mode)
-
+        self.bind("<Control-d>", self.toggle_node_ids)
+        self.bind("<Control-D>", self.toggle_node_ids)
+        # Blokvariabelen (Ctrl+B)
+        self.bind("<Control-b>", self.toggle_node_vars)
+        self.bind("<Control-B>", self.toggle_node_vars)
+        # Notities (Ctrl+N)
+        self.bind("<Control-n>", self.toggle_notes)
+        self.bind("<Control-N>", self.toggle_notes)   
+        
         self.canvas.bind("<ButtonPress-1>", self.on_canvas_press)
         self.canvas.bind("<B1-Motion>", self.on_canvas_drag)
         self.canvas.bind("<ButtonRelease-1>", self.on_canvas_release)
@@ -743,7 +751,7 @@ class MiniObsidian(RenderMixin, ctk.CTk):
 	        # --- FIX ISSUE #6: Schaal node_scale op basis van het aantal nodes ---
 	        # Kleine flowcharts (<= 4 nodes) starten op 0.85x - 1.0x zodat ze niet te groot ogen;
 	        # grotere netwerken schalen mee tot maximaal 2.0x.
-            auto_node_scale = round(min(2.0, max(0.85, math.sqrt(node_count / 6.0))), 2)
+            auto_node_scale = round(min(1.0, max(0.85, math.sqrt(node_count / 6.0))), 2)
             self.node_scale = auto_node_scale
 	
             if hasattr(self.preview_frame, "slider_sim_scale"):
@@ -1157,6 +1165,33 @@ class MiniObsidian(RenderMixin, ctk.CTk):
         if self.current_file:
             content = self.textbox.get("1.0", "end-1c")
             self.render_mermaid(content)
+            
+    def toggle_node_ids(self, event=None):
+        """Sneltoets Ctrl+D: Schakelt het tonen van blok-ID's aan of uit."""
+        if self.show_node_ids:
+            self.sidebar_frame.switch_node_ids.deselect()
+        else:
+            self.sidebar_frame.switch_node_ids.select()
+        self.on_node_ids_switch_change()
+        return "break"
+       
+    def toggle_node_vars(self, event=None):
+        """Sneltoets Ctrl+B: Schakelt het tonen van blokvariabelen aan of uit."""
+        if self.show_node_vars:
+            self.sidebar_frame.switch_node_vars.deselect()
+        else:
+            self.sidebar_frame.switch_node_vars.select()
+        self.on_node_vars_switch_change()
+        return "break"
+
+    def toggle_notes(self, event=None):
+        """Sneltoets Ctrl+M: Schakelt het tonen van notities aan of uit."""
+        if self.show_notes:
+            self.sidebar_frame.switch_notes.deselect()
+        else:
+            self.sidebar_frame.switch_notes.select()
+        self.on_notes_switch_change()
+        return "break"
 
     def on_node_vars_switch_change(self):
         self.show_node_vars = bool(self.sidebar_frame.switch_node_vars.get())
